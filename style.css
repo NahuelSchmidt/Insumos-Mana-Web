@@ -356,3 +356,39 @@ html {
     }
 }
    
+
+/* Scroll Animation Styles */
+.scroll-animate {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-animate[data-animation="slide-in-left"] {
+    transform: translateX(-50px);
+}
+
+.scroll-animate[data-animation="slide-in-right"] {
+    transform: translateX(50px);
+}
+
+.scroll-animate.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Enhanced scroll animations */
+.scroll-animate[data-animation="slide-in-left"].animate {
+    transform: translateX(0);
+}
+
+.scroll-animate[data-animation="slide-in-right"].animate {
+    transform: translateX(0);
+}
+
+/* Smooth entrance effect */
+.scroll-animate.animate {
+    animation: none;
+    opacity: 1;
+}
+   
