@@ -57,7 +57,7 @@
 
     <main class="flex-grow">
         <!-- Hero Section -->
-        <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url(logos/banner.webp); background-size: cover; background-position: center;">
+        <section class="relative min-h-[90vh] flex items-start justify-center pt-16 pb-16 overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url(logos/banner.webp); background-size: cover; background-position: center;">
             <!-- Background with overlay -->
             <div class="absolute inset-0 bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800 opacity-80"></div>
             <div class="absolute inset-0 bg-black opacity-30"></div>
@@ -89,7 +89,7 @@
                     </h1>
 
                     <!-- Subtitle -->
-                    <p class="text-xl sm:text-2xl lg:text-3xl mb-12 text-gray-200 max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.6s;">
+                    <p class="text-xl sm:text-2xl lg:text-3xl mb-8 text-gray-200 max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.6s;">
                         Suministramos los mejores productos industriales con <span class="text-blue-300 font-semibold">garantía de calidad</span> y <span class="text-green-300 font-semibold">servicio profesional</span>
                     </p>
 
@@ -115,7 +115,7 @@
                     </div>
 
                     <!-- Stats -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 animate-fade-in-up" style="animation-delay: 1.2s;">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-8 animate-fade-in-up" style="animation-delay: 1.2s;">
                         <div class="text-center">
                             <div class="text-3xl sm:text-4xl font-bold text-white mb-2">6+</div>
                             <div class="text-gray-300 text-sm sm:text-base">Años de Experiencia</div>
@@ -137,7 +137,7 @@
             </div>
 
             <!-- Scroll indicator -->
-            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce">
                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
                 </svg>
@@ -807,7 +807,7 @@
                     </button>
 
                     <!-- Carousel Container -->
-                    <div class="overflow-hidden px-16">
+                    <div id="brandsCarouselViewport" class="overflow-hidden px-16">
                         <div class="flex transition-transform duration-500 ease-in-out" id="brandsCarousel">
                         <!-- Brand 1 -->
                         <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
@@ -907,11 +907,7 @@
                     </div>
 
                     <!-- Dots Indicator -->
-                    <div class="flex justify-center mt-8 space-x-2">
-                        <button onclick="goToSlide(0)" class="w-3 h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 carousel-dot active"></button>
-                        <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 carousel-dot"></button>
-                        <button onclick="goToSlide(2)" class="w-3 h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 carousel-dot"></button>
-                    </div>
+                    <div id="brandsCarouselDots" class="flex justify-center mt-8 space-x-2"></div>
                 </div>
 
                 <!-- CTA Section -->
@@ -1470,43 +1466,64 @@
             }
         }
 
-        // Carousel functionality
+        // Carousel functionality (infinite loop)
         let currentSlide = 0;
-        const totalSlides = 3; // 12 brands / 4 brands per slide = 3 slides
-        const brandsPerSlide = 4;
+        let currentIndex = 0;
+        let lastItemsPerView = null;
+        let brandsAutoTimer = null;
 
-        function moveCarousel(direction) {
+        function getBrandsElements() {
             const carousel = document.getElementById('brandsCarousel');
-            const totalBrands = 12;
-            const maxSlide = Math.ceil(totalBrands / brandsPerSlide) - 1;
-            
-            currentSlide += direction;
-            
-            if (currentSlide < 0) {
-                currentSlide = maxSlide;
-            } else if (currentSlide > maxSlide) {
-                currentSlide = 0;
+            const viewport = document.getElementById('brandsCarouselViewport');
+            const dotsContainer = document.getElementById('brandsCarouselDots');
+
+            if (!carousel || !viewport || !dotsContainer) {
+                return null;
             }
-            
-            const translateX = -currentSlide * (100 / brandsPerSlide);
-            carousel.style.transform = `translateX(${translateX}%)`;
-            
-            // Update dots
-            updateDots();
+
+            return { carousel, viewport, dotsContainer };
         }
 
-        function goToSlide(slideIndex) {
-            currentSlide = slideIndex;
-            const carousel = document.getElementById('brandsCarousel');
-            const translateX = -currentSlide * (100 / brandsPerSlide);
-            carousel.style.transform = `translateX(${translateX}%)`;
-            
-            // Update dots
-            updateDots();
+        function getItemMetrics(carousel, viewport) {
+            const firstItem = carousel.querySelector('[data-clone="false"], :not([data-clone])');
+            if (!firstItem) return null;
+
+            const itemStyle = window.getComputedStyle(firstItem);
+            const itemWidth = firstItem.getBoundingClientRect().width
+                + parseFloat(itemStyle.marginLeft)
+                + parseFloat(itemStyle.marginRight);
+            const viewportWidth = viewport.getBoundingClientRect().width;
+            const itemsPerView = Math.max(1, Math.floor(viewportWidth / itemWidth));
+
+            return { itemWidth, itemsPerView };
         }
 
-        function updateDots() {
-            const dots = document.querySelectorAll('.carousel-dot');
+        function clearClones(carousel) {
+            carousel.querySelectorAll('[data-clone="true"]').forEach(node => node.remove());
+        }
+
+        function renderDots(totalSlides) {
+            const elements = getBrandsElements();
+            if (!elements) return;
+            const { dotsContainer } = elements;
+
+            if (dotsContainer.dataset.count === String(totalSlides)) {
+                return;
+            }
+
+            dotsContainer.innerHTML = '';
+            dotsContainer.dataset.count = String(totalSlides);
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'w-3 h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 carousel-dot';
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots(totalSlides) {
+            const dots = document.querySelectorAll('#brandsCarouselDots .carousel-dot');
             dots.forEach((dot, index) => {
                 if (index === currentSlide) {
                     dot.classList.add('active');
@@ -1520,10 +1537,168 @@
             });
         }
 
-        // Auto-play carousel
-        setInterval(() => {
-            moveCarousel(1);
-        }, 4000);
+        function setCarouselTransform(carousel, translateX, animate) {
+            if (!animate) {
+                carousel.style.transition = 'none';
+                carousel.style.transform = `translateX(${translateX}px)`;
+                carousel.offsetHeight;
+                carousel.style.transition = 'transform 0.5s ease-in-out';
+                return;
+            }
+            carousel.style.transform = `translateX(${translateX}px)`;
+        }
+
+        function syncSlideState(totalSlides, itemsPerView, totalItems) {
+            const slideIndex = Math.floor((currentIndex - itemsPerView) / itemsPerView);
+            const normalized = ((slideIndex % totalSlides) + totalSlides) % totalSlides;
+            currentSlide = normalized;
+            renderDots(totalSlides);
+            updateDots(totalSlides);
+        }
+
+        function setupBrandsCarousel() {
+            const elements = getBrandsElements();
+            if (!elements) return;
+
+            const { carousel, viewport } = elements;
+            const originalItems = Array.from(carousel.children).filter(item => item.dataset.clone !== 'true');
+
+            if (!originalItems.length) return;
+
+            const metrics = getItemMetrics(carousel, viewport);
+            if (!metrics) return;
+
+            const { itemWidth, itemsPerView } = metrics;
+            const totalItems = originalItems.length;
+            const totalSlides = Math.max(1, Math.ceil(totalItems / itemsPerView));
+
+            if (lastItemsPerView === itemsPerView && carousel.dataset.infiniteReady === 'true') {
+                updateBrandsCarousel();
+                return;
+            }
+
+            lastItemsPerView = itemsPerView;
+            clearClones(carousel);
+
+            carousel.style.transition = 'transform 0.5s ease-in-out';
+
+            if (totalItems <= itemsPerView) {
+                currentIndex = 0;
+                currentSlide = 0;
+                renderDots(1);
+                updateDots(1);
+                setCarouselTransform(carousel, 0, false);
+                return;
+            }
+
+            const clonesBefore = originalItems.slice(-itemsPerView).map(item => {
+                const clone = item.cloneNode(true);
+                clone.dataset.clone = 'true';
+                return clone;
+            });
+
+            clonesBefore.forEach(clone => carousel.insertBefore(clone, carousel.firstChild));
+
+            const clonesAfter = originalItems.slice(0, itemsPerView).map(item => {
+                const clone = item.cloneNode(true);
+                clone.dataset.clone = 'true';
+                return clone;
+            });
+
+            clonesAfter.forEach(clone => carousel.appendChild(clone));
+
+            currentIndex = itemsPerView;
+            setCarouselTransform(carousel, -(currentIndex * itemWidth), false);
+            syncSlideState(totalSlides, itemsPerView, totalItems);
+
+            if (carousel.dataset.bound !== 'true') {
+                carousel.addEventListener('transitionend', () => {
+                    const metricsNow = getItemMetrics(carousel, viewport);
+                    if (!metricsNow) return;
+                    const { itemWidth: widthNow, itemsPerView: perViewNow } = metricsNow;
+                    const totalItemsNow = Array.from(carousel.children).filter(item => item.dataset.clone !== 'true').length;
+                    const totalSlidesNow = Math.max(1, Math.ceil(totalItemsNow / perViewNow));
+
+                    if (currentIndex >= totalItemsNow + perViewNow) {
+                        currentIndex = perViewNow;
+                        setCarouselTransform(carousel, -(currentIndex * widthNow), false);
+                    } else if (currentIndex < perViewNow) {
+                        currentIndex = totalItemsNow + perViewNow - 1;
+                        setCarouselTransform(carousel, -(currentIndex * widthNow), false);
+                    }
+
+                    syncSlideState(totalSlidesNow, perViewNow, totalItemsNow);
+                });
+                carousel.dataset.bound = 'true';
+            }
+
+            carousel.dataset.infiniteReady = 'true';
+        }
+
+        function updateBrandsCarousel() {
+            const elements = getBrandsElements();
+            if (!elements) return;
+
+            const { carousel, viewport } = elements;
+            const metrics = getItemMetrics(carousel, viewport);
+            if (!metrics) return;
+
+            const { itemWidth, itemsPerView } = metrics;
+            const totalItems = Array.from(carousel.children).filter(item => item.dataset.clone !== 'true').length;
+            const totalSlides = Math.max(1, Math.ceil(totalItems / itemsPerView));
+
+            if (totalItems <= itemsPerView) {
+                currentIndex = 0;
+                currentSlide = 0;
+                renderDots(1);
+                updateDots(1);
+                setCarouselTransform(carousel, 0, false);
+                return;
+            }
+
+            setCarouselTransform(carousel, -(currentIndex * itemWidth), false);
+            syncSlideState(totalSlides, itemsPerView, totalItems);
+        }
+
+        function moveCarousel(direction) {
+            const elements = getBrandsElements();
+            if (!elements) return;
+            const metrics = getItemMetrics(elements.carousel, elements.viewport);
+            if (!metrics) return;
+            const totalItems = Array.from(elements.carousel.children).filter(item => item.dataset.clone !== 'true').length;
+            if (totalItems <= metrics.itemsPerView) return;
+
+            currentIndex += direction;
+            setCarouselTransform(elements.carousel, -(currentIndex * metrics.itemWidth), true);
+        }
+
+        function goToSlide(slideIndex) {
+            const elements = getBrandsElements();
+            if (!elements) return;
+            const metrics = getItemMetrics(elements.carousel, elements.viewport);
+            if (!metrics) return;
+
+            currentIndex = metrics.itemsPerView + slideIndex * metrics.itemsPerView;
+            setCarouselTransform(elements.carousel, -(currentIndex * metrics.itemWidth), true);
+        }
+
+        function restartAutoPlay() {
+            if (brandsAutoTimer) {
+                clearInterval(brandsAutoTimer);
+            }
+            brandsAutoTimer = setInterval(() => {
+                moveCarousel(1);
+            }, 3500);
+        }
+
+        window.addEventListener('resize', () => {
+            setupBrandsCarousel();
+        });
+
+        window.addEventListener('load', () => {
+            setupBrandsCarousel();
+            restartAutoPlay();
+        });
 
         // Modal functionality
         const modal = document.getElementById('quoteModal');
@@ -1724,6 +1899,10 @@
         const items = document.querySelectorAll('.carousel-item');
         const prevBtn = document.querySelector('.carousel-control-prev');
         const nextBtn = document.querySelector('.carousel-control-next');
+
+        if (!carousel || !items.length || !prevBtn || !nextBtn) {
+            return;
+        }
         
         let currentPosition = 0;
         const totalItems = items.length;
@@ -1844,4 +2023,3 @@
 </script>
 </body>
 </html>
-
