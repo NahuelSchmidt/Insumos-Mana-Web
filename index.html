@@ -14,7 +14,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body class="flex flex-col min-h-screen bg-white">
-    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <header id="mainHeader" class="bg-white shadow-sm sticky top-0 z-50">
         <div class="container mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
                 <!-- Logo -->
@@ -57,7 +57,7 @@
 
     <main class="flex-grow">
         <!-- Hero Section -->
-        <section class="relative min-h-[90vh] flex items-start justify-center pt-16 pb-16 overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url(logos/banner.webp); background-size: cover; background-position: center;">
+        <section id="heroSection" class="hero-full-viewport relative flex items-start justify-center pt-16 pb-16 overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url(logos/banner.webp); background-size: cover; background-position: center;">
             <!-- Background with overlay -->
             <div class="absolute inset-0 bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800 opacity-80"></div>
             <div class="absolute inset-0 bg-black opacity-30"></div>
@@ -2020,6 +2020,18 @@
             aboutObserver.observe(aboutSection);
         }
     });
+
+    // Ajustar hero al viewport en todas las resoluciones: solo header + hero en la primera pantalla
+    function setHeroViewportHeight() {
+        var header = document.getElementById('mainHeader');
+        if (header) {
+            var h = header.offsetHeight;
+            document.documentElement.style.setProperty('--header-height', h + 'px');
+        }
+    }
+    setHeroViewportHeight();
+    window.addEventListener('resize', setHeroViewportHeight);
+    window.addEventListener('load', setHeroViewportHeight);
 </script>
 </body>
 </html>
