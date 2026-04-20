@@ -399,4 +399,9 @@ html {
     animation: none;
     opacity: 1;
 }
+
+/* Recorte esquina superior derecha en imágenes de tarjetas del catálogo (coherente con folleto) */
+.catalog-card-notch {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
    
