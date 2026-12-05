@@ -313,10 +313,20 @@ p { margin: 0; }
 .client { margin: 0; height: 130px; display: grid; place-items: center; padding: 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .client img { max-height: 60px; max-width: 80%; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s; }
 .client:hover img { filter: none; opacity: 1; }
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); margin-top: clamp(56px, 7vw, 80px); }
-.quote { margin: 0; }
-.quote p { font-size: 17px; line-height: 1.55; color: var(--ink); }
-.quote footer { margin-top: 14px; font-size: 14px; color: var(--ink-muted); }
+.quotes-head { margin-top: clamp(64px, 8vw, 96px); margin-bottom: 28px; }
+.quotes-head__title { font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: -.02em; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.quote {
+  margin: 0; position: relative; display: flex; flex-direction: column;
+  background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  border-radius: var(--radius); padding: 52px 26px 24px;
+}
+.quote::before {
+  content: "“"; position: absolute; top: 6px; left: 22px;
+  font-size: 64px; line-height: 1; font-weight: 800; color: var(--gold);
+}
+.quote p { font-size: 16.5px; line-height: 1.55; color: var(--ink); }
+.quote footer { margin-top: auto; padding-top: 18px; font-size: 14px; font-weight: 600; color: var(--navy-700); }
 @media (max-width: 860px) {
   .clients__grid { grid-template-columns: 1fr 1fr; }
   .quotes { grid-template-columns: 1fr; }
