@@ -293,8 +293,8 @@ p { margin: 0; }
 @media (max-width: 860px) {
   .route { height: 380vh; }
   .route__steps { grid-template-columns: 1fr; position: relative; min-height: 120px; }
-  .step { position: absolute; inset: 0 var(--pad) auto; opacity: 0; }
-  .step.current { opacity: 1; }
+  .step, .step.on { position: absolute; inset: 0 var(--pad) auto; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s var(--ease); }
+  .step.current { opacity: 1; transform: none; }
 }
 
 /* marcas */
