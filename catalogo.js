@@ -1,155 +1,223 @@
+/* Catálogo Insumos Mana: filtros por rubro, buscador y lista de cotización por WhatsApp */
 (function () {
-  const meta = window.CATALOG_META || {};
-  const categories = window.CATALOG_CATEGORIES || [];
-  const products = window.CATALOG_PRODUCTS || [];
-  const phone = (meta.whatsappPhone || "5492975815516").replace(/\D/g, "");
+  "use strict";
 
-  function whatsappHref(productName) {
-    const text = "Hola, quiero consultar por " + productName;
+  var meta = window.CATALOG_META || {};
+  var categories = window.CATALOG_CATEGORIES || [];
+  var products = window.CATALOG_PRODUCTS || [];
+  var icons = window.MANA_ICONS || {};
+  var phone = (meta.whatsappPhone || "5492975815516").replace(/\D/g, "");
+  var STORAGE_KEY = "mana-cotizacion";
+
+  var state = { cat: "all", q: "", list: loadList() };
+
+  // catalogo.html?rubro=neumaticos abre directamente ese rubro
+  var urlRubro = new URLSearchParams(location.search).get("rubro");
+  if (urlRubro && categories.some(function (c) { return c.id === urlRubro; })) state.cat = urlRubro;
+  function syncUrl() {
+    var url = state.cat === "all" ? location.pathname : location.pathname + "?rubro=" + state.cat;
+    history.replaceState(null, "", url);
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $("catalogGrid");
+  var tabs = $("catalogFilters");
+  var search = $("catalogSearch");
+  var count = $("catalogCount");
+  var empty = $("catalogEmpty");
+
+  var WA_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.49-8.41"/></svg>';
+
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function norm(str) {
+    return String(str || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function waLink(text) {
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
   }
+  function categoryName(id) {
+    var c = categories.find(function (x) { return x.id === id; });
+    return c ? c.short || c.name : "";
+  }
+  function byId(id) {
+    return products.find(function (p) { return p.id === id; });
+  }
 
-  function setHeaderCopy() {
-    if (meta.pageTitle) {
-      document.title = meta.pageTitle + " | Insumos Mana";
+  function loadList() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(saved) ? saved.filter(function (id) { return byId(id); }) : [];
+    } catch (e) {
+      return [];
     }
-    var h = document.getElementById("catalogHeading");
-    var s = document.getElementById("catalogSubheading");
-    if (h && meta.heading) h.textContent = meta.heading;
-    if (s && meta.subheading) s.textContent = meta.subheading;
+  }
+  function saveList() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.list)); } catch (e) { /* sin almacenamiento */ }
   }
 
-  var activeCategoryId = "all";
+  /* ---------- encabezado ---------- */
+  if (meta.heading) $("catalogHeading").textContent = meta.heading;
+  if (meta.subheading) $("catalogSubheading").textContent = meta.subheading;
 
-  function categoryLabel(id) {
-    var c = categories.find(function (x) {
-      return x.id === id;
-    });
-    return c ? c.name : id;
+  /* ---------- filtros ---------- */
+  function renderTabs() {
+    var all = [{ id: "all", label: "Todos", n: products.length }].concat(
+      categories.map(function (c) {
+        return {
+          id: c.id,
+          label: c.short || c.name,
+          n: products.filter(function (p) { return p.categoryId === c.id; }).length,
+        };
+      })
+    );
+    tabs.innerHTML = all
+      .filter(function (t) { return t.n > 0; })
+      .map(function (t) {
+        return (
+          '<button type="button" role="tab" class="cat-tab" data-cat="' + t.id + '" aria-selected="' +
+          (state.cat === t.id) + '">' + esc(t.label) + "<small>" + t.n + "</small></button>"
+        );
+      })
+      .join("");
   }
+  tabs.addEventListener("click", function (e) {
+    var btn = e.target.closest(".cat-tab");
+    if (!btn) return;
+    state.cat = btn.getAttribute("data-cat");
+    syncUrl();
+    renderTabs();
+    renderGrid();
+    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  });
 
-  function filteredProducts() {
-    if (activeCategoryId === "all") return products;
+  var searchTimer;
+  search.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      state.q = norm(search.value.trim());
+      renderGrid();
+    }, 120);
+  });
+
+  /* ---------- productos ---------- */
+  function filtered() {
     return products.filter(function (p) {
-      return p.categoryId === activeCategoryId;
+      if (state.cat !== "all" && p.categoryId !== state.cat) return false;
+      if (!state.q) return true;
+      return norm(p.name + " " + p.description + " " + categoryName(p.categoryId)).indexOf(state.q) !== -1;
     });
   }
 
-  function renderFilters() {
-    var el = document.getElementById("catalogFilters");
-    if (!el) return;
-
-    var chips = [
-      '<button type="button" data-cat="all" class="catalog-filter-btn px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ',
-      activeCategoryId === "all"
-        ? "bg-blue-600 text-white shadow-md"
-        : "bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:text-blue-600",
-      '">Todos</button>',
-    ].join("");
-
-    categories.forEach(function (cat) {
-      var on = activeCategoryId === cat.id;
-      chips +=
-        '<button type="button" data-cat="' +
-        cat.id +
-        '" class="catalog-filter-btn px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ' +
-        (on
-          ? "bg-blue-600 text-white shadow-md"
-          : "bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:text-blue-600") +
-        '">' +
-        (cat.short || cat.name) +
-        "</button>";
-    });
-
-    el.innerHTML = chips;
-
-    el.querySelectorAll(".catalog-filter-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeCategoryId = btn.getAttribute("data-cat") || "all";
-        renderFilters();
-        renderGrid();
-      });
-    });
+  function priceHtml(price) {
+    if (price === null || price === undefined || price === "") return '<p class="product__price">Consultá precio</p>';
+    var txt = typeof price === "number"
+      ? new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(price)
+      : String(price);
+    return '<p class="product__price"><strong>' + esc(txt) + "</strong></p>";
   }
 
-  function priceBlock(price) {
-    if (price === null || price === undefined || price === "")
-      return '<p class="text-sm font-semibold text-blue-600 mt-1">Consultá precio</p>';
-    if (typeof price === "number")
-      return (
-        '<p class="text-lg font-bold text-gray-900 mt-1">' +
-        new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(
-          price
-        ) +
-        "</p>"
-      );
-    return '<p class="text-lg font-bold text-gray-900 mt-1">' + String(price) + "</p>";
+  function cardHtml(p, i) {
+    var inList = state.list.indexOf(p.id) !== -1;
+    var media = p.image && String(p.image).trim()
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">'
+      : '<div class="product__ph" aria-hidden="true">' + (icons[p.categoryId] || "") + "</div>";
+    return (
+      '<article class="product' + (inList ? " is-selected" : "") + '" data-id="' + esc(p.id) + '" style="animation-delay:' + Math.min(i, 12) * 25 + 'ms">' +
+        '<div class="product__media">' + media + "</div>" +
+        '<div class="product__body">' +
+          '<p class="product__cat">' + esc(categoryName(p.categoryId)) + "</p>" +
+          '<h3 class="product__name">' + esc(p.name) + "</h3>" +
+          '<p class="product__desc">' + esc(p.description) + "</p>" +
+          priceHtml(p.price) +
+          '<div class="product__actions">' +
+            '<button type="button" class="btn btn--outline product__add" aria-pressed="' + inList + '">' +
+              (inList ? "En tu lista ✓" : "Agregar a la lista") +
+            "</button>" +
+            '<a class="btn product__wa" href="' + waLink("Hola, quiero consultar por: " + p.name) +
+              '" target="_blank" rel="noopener" aria-label="Consultar ' + esc(p.name) + ' por WhatsApp">' + WA_ICON + "</a>" +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
   }
 
   function renderGrid() {
-    var grid = document.getElementById("catalogGrid");
-    var empty = document.getElementById("catalogEmpty");
-    if (!grid) return;
-
-    var list = filteredProducts();
-    if (!list.length) {
-      grid.innerHTML = "";
-      if (empty) empty.classList.remove("hidden");
-      return;
-    }
-    if (empty) empty.classList.add("hidden");
-
-    var html = "";
-    list.forEach(function (p, i) {
-      var delay = Math.min(8, i % 9) * 50;
-      var imgHtml;
-      if (p.image && String(p.image).trim()) {
-        imgHtml =
-          '<img src="' +
-          p.image +
-          '" alt="" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">';
-      } else {
-        imgHtml =
-          '<div class="w-full h-52 bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col items-center justify-center text-center px-4">' +
-          '<span class="text-gray-500 text-sm font-medium">Imagen pendiente</span>' +
-          '<span class="text-gray-400 text-xs mt-1">Asigná la ruta en catalog-data.js</span>' +
-          "</div>";
-      }
-
-      html +=
-        '<article class="group bg-white rounded-2xl border border-gray-100 shadow-lg overflow-hidden card-hover animate-fade-in-up flex flex-col h-full" style="animation-delay: ' +
-        delay +
-        'ms; animation-fill-mode: forwards;">' +
-        '<div class="overflow-hidden catalog-card-notch">' +
-        imgHtml +
-        "</div>" +
-        '<div class="p-6 flex flex-col flex-grow">' +
-        '<p class="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-2">' +
-        categoryLabel(p.categoryId) +
-        "</p>" +
-        '<h3 class="text-xl font-bold text-gray-900 mb-2 leading-snug">' +
-        p.name +
-        "</h3>" +
-        '<p class="text-gray-600 text-sm leading-relaxed flex-grow mb-4">' +
-        p.description +
-        "</p>" +
-        priceBlock(p.price) +
-        '<a href="' +
-        whatsappHref(p.name) +
-        '" target="_blank" rel="noopener noreferrer" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-md">' +
-        '<svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>' +
-        "Consultar por WhatsApp" +
-        "</a>" +
-        "</div>" +
-        "</article>";
-    });
-
-    grid.innerHTML = html;
+    var list = filtered();
+    grid.innerHTML = list.map(cardHtml).join("");
+    empty.hidden = list.length > 0;
+    count.textContent = list.length === 1 ? "1 producto" : list.length + " productos";
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    setHeaderCopy();
-    renderFilters();
+  grid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".product__add");
+    if (!btn) return;
+    var card = btn.closest(".product");
+    var id = card.getAttribute("data-id");
+    var idx = state.list.indexOf(id);
+    if (idx === -1) state.list.push(id); else state.list.splice(idx, 1);
+    var on = idx === -1;
+    card.classList.toggle("is-selected", on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "En tu lista ✓" : "Agregar a la lista";
+    saveList();
+    renderQuote();
+  });
+
+  /* ---------- lista de cotización ---------- */
+  var bar = $("quoteBar");
+  var panel = $("quotePanel");
+  var toggle = $("quoteToggle");
+  var waFloat = document.querySelector(".wa-float");
+
+  function renderQuote() {
+    var n = state.list.length;
+    bar.classList.toggle("is-visible", n > 0);
+    if (waFloat) waFloat.classList.toggle("is-lifted", n > 0);
+    $("quoteCount").textContent = n;
+    toggle.lastElementChild.textContent = n === 1 ? "producto en tu lista" : "productos en tu lista";
+    $("quoteList").innerHTML = state.list
+      .map(function (id) {
+        var p = byId(id);
+        return "<li><span>" + esc(p.name) + '</span><button type="button" data-remove="' + esc(id) + '">Quitar</button></li>';
+      })
+      .join("");
+    var msg = "Hola, quiero pedir cotización de los siguientes productos:\n" +
+      state.list.map(function (id) { return "• " + byId(id).name; }).join("\n");
+    $("quoteSend").href = waLink(msg);
+    if (!n) setPanel(false);
+  }
+  function setPanel(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  toggle.addEventListener("click", function () { setPanel(panel.hidden); });
+  $("quoteList").addEventListener("click", function (e) {
+    var id = e.target.getAttribute("data-remove");
+    if (!id) return;
+    state.list = state.list.filter(function (x) { return x !== id; });
+    saveList();
+    renderQuote();
     renderGrid();
   });
+  $("quoteClear").addEventListener("click", function () {
+    state.list = [];
+    saveList();
+    renderQuote();
+    renderGrid();
+  });
+
+  renderTabs();
+  renderGrid();
+  renderQuote();
+
+  // si se entró con un rubro, mostrar la pestaña activa
+  if (state.cat !== "all") {
+    var active = tabs.querySelector('[aria-selected="true"]');
+    if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
+  }
 })();

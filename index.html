@@ -1,2055 +1,484 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Insumos Mana </title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="logos/favicon.png" type="image/png">
-
-    
-    <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-firestore-compat.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insumos Mana — Insumos industriales en la Patagonia</title>
+  <meta name="description" content="Distribuidora de insumos industriales en Los Antiguos, Santa Cruz. Neumáticos, EPP, lubricantes, filtros, ferretería y más para minería, petróleo y construcción.">
+  <meta name="theme-color" content="#0b1d3a">
+  <link rel="icon" href="logos/FavIcon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mana.css">
 </head>
-<body class="flex flex-col min-h-screen bg-white">
-    <header id="mainHeader" class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex justify-between items-center">
-                <!-- Logo -->
-                <a href="#" class="flex items-center space-x-3 animate-fade-in-up">
-                    <img src="logos/logo1.jpeg" alt="Insumos Mana" class="h-12 w-auto hover:scale-110 transition-transform duration-300">
-                    <span class="text-xl font-bold text-gray-800 tracking-tight">Insumos Mana</span>
-                </a>
+<body>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-8 animate-fade-in-up" data-delay="100">
-                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 hover:scale-105 inline-block transform">Quiénes Somos</a>
-                    <a href="#categories" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 hover:scale-105 inline-block transform">Categorías</a>
-                    <a href="#brands" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 hover:scale-105 inline-block transform">Marcas</a>
-                    <a href="catalogo.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 hover:scale-105 inline-block transform">Catálogo</a>
-                    <a href="#clients" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 hover:scale-105 inline-block transform">Clientes</a>
-                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 hover:scale-105 inline-block transform">Contacto</a>
-                </nav>
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Insumos Mana, inicio">
+        <span class="brand__mark"><img src="logos/logo1.jpeg" alt=""></span>
+        <span class="brand__name">Insumos Mana</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#clientes">Clientes</a>
+        <a href="catalogo.html" class="nav__catalog">Catálogo</a>
+      </nav>
+      <a href="#contacto" class="btn btn--gold btn--sm nav__cta">Pedir cotización</a>
+      <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#clientes">Clientes</a>
+      <a href="catalogo.html" class="btn btn--gold">Ver catálogo de productos</a>
+      <a href="#contacto" class="btn btn--ghost">Pedir cotización</a>
+    </div>
+  </header>
 
-                <!-- Mobile Menu Button -->
-                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-300" onclick="toggleMobileMenu()">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="menuIcon">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                    <svg class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="closeIcon">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
+  <main id="top">
 
-            <!-- Mobile Menu -->
-            <div id="mobileMenu" class="md:hidden mt-4 pb-4 border-t border-gray-200 hidden">
-                <nav class="flex flex-col space-y-4 pt-4">
-                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-gray-50" onclick="closeMobileMenu()">Quiénes Somos</a>
-                    <a href="#categories" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-gray-50" onclick="closeMobileMenu()">Categorías</a>
-                    <a href="#brands" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-gray-50" onclick="closeMobileMenu()">Marcas</a>
-                    <a href="catalogo.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-gray-50" onclick="closeMobileMenu()">Catálogo</a>
-                    <a href="#clients" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-gray-50" onclick="closeMobileMenu()">Clientes</a>
-                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 py-2 px-4 rounded-lg hover:bg-gray-50" onclick="closeMobileMenu()">Contacto</a>
-                </nav>
-            </div>
+    <!-- HERO -->
+    <div class="hero-pin" id="heroPin">
+    <section class="hero" id="hero">
+      <!-- Foto del depósito: assets/img/deposito-mana.jpg (la calle queda a la altura de las ruedas) -->
+      <div class="hero__photo" aria-hidden="true"><img src="assets/img/deposito-mana.jpg" alt=""></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__content wrap">
+        <p class="hero__kicker fade-in">Los Antiguos, Santa Cruz</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Insumos industriales</span></span>
+          <span class="line"><span>para minería, petróleo</span></span>
+          <span class="line"><span>y construcción.</span></span>
+        </h1>
+        <p class="hero__lead fade-in">Neumáticos, seguridad industrial, lubricantes, filtros y ferretería de primeras marcas, con entrega en toda la región.</p>
+        <div class="hero__ctas fade-in">
+          <a href="catalogo.html" class="btn btn--gold btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg> Ver catálogo de productos</a>
+          <a href="https://wa.me/5492975815516?text=Hola%2C%20quiero%20pedir%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="btn btn--ghost btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.49-8.41"/></svg> Cotizar por WhatsApp</a>
         </div>
-    </header>
+      </div>
 
-    <main class="flex-grow">
-        <!-- Hero Section -->
-        <section id="heroSection" class="hero-full-viewport relative flex items-start justify-center pt-16 pb-16 overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url(logos/banner.webp); background-size: cover; background-position: center;">
-            <!-- Background with overlay -->
-            <div class="absolute inset-0 bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800 opacity-80"></div>
-            <div class="absolute inset-0 bg-black opacity-30"></div>
-            
-            <!-- Animated background elements -->
-            <div class="absolute inset-0 overflow-hidden">
-                <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-                <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
-                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 4s;"></div>
-                </div>
 
-            <!-- Content -->
-            <div class="container mx-auto px-6 text-center relative z-10">
-                <div class="max-w-5xl mx-auto">
-                    <!-- Badge -->
-                    <div class="inline-flex items-center px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20 mb-8 animate-fade-in-up">
-                        <div class="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
-                        <span class="text-white font-semibold">Líder en Insumos Industriales desde 2018</span>
-            </div>
-            
-                    <!-- Main heading -->
-                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 text-white leading-tight">
-                        <span class="block bg-gradient-to-r from-white via-blue-100 to-blue-200 bg-clip-text text-transparent animate-slide-in-left">
-                            Insumos Industriales
-                        </span>
-                        <span class="block bg-gradient-to-r from-blue-400 via-blue-300 to-blue-200 bg-clip-text text-transparent animate-slide-in-right" style="animation-delay: 0.3s;">
-                            de Alta Calidad
-                        </span>
-                    </h1>
+      <div class="truck-rig" id="truckRig" aria-hidden="true">
+        <div class="truck-rig__intro">
+          <div class="truck-rig__dust"><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="truck" id="truckSvg" viewBox="0 0 1000 320" role="img" aria-label="Camión de Insumos Mana">
+            <defs>
+              <linearGradient id="gTrailer" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".55" stop-color="#eef1f5"/>
+                <stop offset="1" stop-color="#cdd4de"/>
+              </linearGradient>
+              <linearGradient id="gCab" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a5591"/>
+                <stop offset=".45" stop-color="#173a6b"/>
+                <stop offset="1" stop-color="#0c2142"/>
+              </linearGradient>
+              <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d9e6f5"/>
+                <stop offset=".35" stop-color="#7fa1c7"/>
+                <stop offset=".36" stop-color="#4f739c"/>
+                <stop offset="1" stop-color="#1c3458"/>
+              </linearGradient>
+              <linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fafbfc"/>
+                <stop offset=".5" stop-color="#9aa4b1"/>
+                <stop offset=".51" stop-color="#6f7a88"/>
+                <stop offset="1" stop-color="#d5dae1"/>
+              </linearGradient>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#a88f3c"/>
+                <stop offset=".5" stop-color="#e6cf7a"/>
+                <stop offset="1" stop-color="#b79d47"/>
+              </linearGradient>
+              <radialGradient id="gRim" cx=".4" cy=".35" r=".7">
+                <stop offset="0" stop-color="#f3f5f8"/>
+                <stop offset=".6" stop-color="#a5afbc"/>
+                <stop offset="1" stop-color="#5d6877"/>
+              </radialGradient>
+              <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff6d6" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="fBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
 
-                    <!-- Subtitle -->
-                    <p class="text-xl sm:text-2xl lg:text-3xl mb-8 text-gray-200 max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.6s;">
-                        Suministramos los mejores productos industriales con <span class="text-blue-300 font-semibold">garantía de calidad</span> y <span class="text-green-300 font-semibold">servicio profesional</span>
-                    </p>
+              <g id="wheel">
+                <circle r="37" fill="#121418"/>
+                <circle r="33" fill="none" stroke="#24282f" stroke-width="3"/>
+                <circle r="22" fill="url(#gRim)"/>
+                <circle r="22" fill="none" stroke="#3c4450" stroke-width="1.5"/>
+                <g fill="#3c4450">
+                  <rect x="-2" y="-20" width="4" height="12" rx="2"/>
+                  <rect x="-2" y="-20" width="4" height="12" rx="2" transform="rotate(60)"/>
+                  <rect x="-2" y="-20" width="4" height="12" rx="2" transform="rotate(120)"/>
+                  <rect x="-2" y="-20" width="4" height="12" rx="2" transform="rotate(180)"/>
+                  <rect x="-2" y="-20" width="4" height="12" rx="2" transform="rotate(240)"/>
+                  <rect x="-2" y="-20" width="4" height="12" rx="2" transform="rotate(300)"/>
+                </g>
+                <circle r="8" fill="#2a3039"/>
+                <circle r="3" fill="#c9b25c"/>
+                <!-- tread marks so the spin reads -->
+                <g stroke="#2b3038" stroke-width="3" stroke-linecap="round">
+                  <line x1="0" y1="-36" x2="0" y2="-31"/>
+                  <line x1="0" y1="36" x2="0" y2="31"/>
+                  <line x1="-36" y1="0" x2="-31" y2="0"/>
+                  <line x1="36" y1="0" x2="31" y2="0"/>
+                  <line x1="25" y1="25" x2="22" y2="22"/>
+                  <line x1="-25" y1="-25" x2="-22" y2="-22"/>
+                  <line x1="25" y1="-25" x2="22" y2="-22"/>
+                  <line x1="-25" y1="25" x2="-22" y2="22"/>
+                </g>
+              </g>
+            </defs>
 
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row flex-wrap gap-6 justify-center items-center animate-fade-in-up" style="animation-delay: 0.9s;">
-                        <a href="#categories" class="group bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-blue-500/25">
-                            <span class="flex items-center space-x-3">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                                </svg>
-                                <span>Ver Categorías</span>
-                            </span>
-                        </a>
+            <!-- headlight beam -->
+            <path class="truck__beam" d="M958 196 L1420 150 L1420 268 Z" fill="url(#gBeam)"/>
 
-                        <a href="catalogo.html" class="group border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl">
-                            <span class="flex items-center space-x-3">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                                </svg>
-                                <span>Ver catálogo completo</span>
-                            </span>
-                        </a>
-                        
-                        <a href="https://wa.me/+5492975815516" target="_blank" class="group bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-green-500/25">
-                            <span class="flex items-center space-x-3">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                                </svg>
-                                <span>Contactar Ahora</span>
-                            </span>
-                        </a>
-                    </div>
+            <!-- ground shadow -->
+            <ellipse cx="500" cy="304" rx="490" ry="12" fill="#000" opacity=".45" filter="url(#fBlur)"/>
 
-                    <!-- Stats -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-8 animate-fade-in-up" style="animation-delay: 1.2s;">
-                        <div class="text-center">
-                            <div class="text-3xl sm:text-4xl font-bold text-white mb-2">6+</div>
-                            <div class="text-gray-300 text-sm sm:text-base">Años de Experiencia</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl sm:text-4xl font-bold text-white mb-2">500+</div>
-                            <div class="text-gray-300 text-sm sm:text-base">Productos</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl sm:text-4xl font-bold text-white mb-2">100+</div>
-                            <div class="text-gray-300 text-sm sm:text-base">Clientes Satisfechos</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl sm:text-4xl font-bold text-white mb-2">24/7</div>
-                            <div class="text-gray-300 text-sm sm:text-base">Atención</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- exhaust smoke -->
+            <g class="truck__smoke">
+              <circle cx="659" cy="26" r="9"/>
+              <circle cx="659" cy="26" r="9"/>
+              <circle cx="659" cy="26" r="9"/>
+              <circle cx="659" cy="26" r="9"/>
+            </g>
 
-            <!-- Scroll indicator -->
-            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-            </div>
-        </section>
+            <!-- ===== TRAILER ===== -->
+            <g class="truck__trailer">
+              <rect x="30" y="38" width="612" height="196" rx="6" fill="url(#gTrailer)"/>
+              <!-- corrugation -->
+              <g stroke="#dfe4eb" stroke-width="2">
+                <line x1="90" y1="42" x2="90" y2="230"/><line x1="150" y1="42" x2="150" y2="230"/>
+                <line x1="210" y1="42" x2="210" y2="230"/><line x1="270" y1="42" x2="270" y2="230"/>
+                <line x1="330" y1="42" x2="330" y2="230"/><line x1="390" y1="42" x2="390" y2="230"/>
+                <line x1="450" y1="42" x2="450" y2="230"/><line x1="510" y1="42" x2="510" y2="230"/>
+                <line x1="570" y1="42" x2="570" y2="230"/>
+              </g>
+              <!-- navy swoosh + gold line -->
+              <path d="M30 234 L30 186 C 220 176 430 150 642 104 L642 234 Z" fill="#12305c"/>
+              <path d="M30 174 C 220 164 430 138 642 92" fill="none" stroke="url(#gGold)" stroke-width="7"/>
+              <path d="M30 234 L30 214 C 260 208 470 186 642 150 L642 234 Z" fill="#0b1d3a" opacity=".55"/>
+              <!-- logo -->
+              <rect x="48" y="56" width="74" height="74" rx="10" fill="#fff" stroke="#e1e6ed"/>
+              <image href="logos/logo1.jpeg" x="52" y="60" width="66" height="66" preserveAspectRatio="xMidYMid meet"/>
+              <text x="140" y="104" class="truck__brand">INSUMOS MANA</text>
+              <text x="142" y="128" class="truck__tag">INSUMOS INDUSTRIALES · PATAGONIA</text>
+              <text x="60" y="222" class="truck__phone">+54 9 297 581-5516</text>
+              <text x="626" y="222" class="truck__web" text-anchor="end">MINERÍA · PETRÓLEO · CONSTRUCCIÓN</text>
+              <!-- rear door detail -->
+              <rect x="30" y="38" width="8" height="196" fill="#c5ccd6"/>
+              <rect x="26" y="206" width="8" height="16" rx="2" fill="#d6342c"/>
+              <!-- top marker lights -->
+              <circle cx="60" cy="38" r="3" fill="#f0a63a"/><circle cx="610" cy="38" r="3" fill="#f0a63a"/>
+              <!-- under rail + skirt -->
+              <rect x="30" y="232" width="612" height="10" fill="#1c222b"/>
+              <path d="M262 242 H520 V268 Q520 272 516 272 H266 Q262 272 262 268 Z" fill="#d4d9e1"/>
+              <path d="M262 262 H520" stroke="#b9c0ca" stroke-width="2"/>
+              <rect x="72" y="242" width="9" height="50" rx="2" fill="#1a1d22"/>
+            </g>
 
-        <!-- About Section -->
-        <section id="about" class="py-20 bg-gradient-to-br from-gray-50 via-white to-blue-50 relative overflow-hidden">
-            <!-- Background decoration -->
-            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl -translate-y-48 translate-x-48"></div>
-            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gray-100/30 rounded-full blur-3xl translate-y-48 -translate-x-48"></div>
-            
-            <div class="container mx-auto px-6 relative z-10">
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        Conócenos
-                    </div>
-                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-                        Quiénes <span class="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">Somos</span>
-                    </h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Líderes en la distribución de insumos industriales con más de 6 años de experiencia
-                        </p>
-                    </div>
-                    
-                <!-- Main Content -->
-                <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
-                    <!-- Text Content -->
-                    <div class="space-y-8">
-                        <div class="space-y-6">
-                            <div class="flex items-start space-x-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-3">Experiencia Comprobada</h3>
-                                    <p class="text-gray-600 leading-relaxed">
-                                        Desde 2018, Insumos Mana se ha consolidado como una empresa familiar líder en la distribución de insumos industriales, 
-                                        brindando soluciones confiables a empresas de todos los tamaños.
-                                    </p>
-                                </div>
-                    </div>
-                    
-                            <div class="flex items-start space-x-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-3">Calidad Garantizada</h3>
-                                    <p class="text-gray-600 leading-relaxed">
-                                        Trabajamos exclusivamente con las mejores marcas del mercado, garantizando productos de alta calidad 
-                                        que cumplen con los más altos estándares industriales.
-                                    </p>
-                                </div>
-                    </div>
-                    
-                            <div class="flex items-start space-x-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-3">Servicio Personalizado</h3>
-                                    <p class="text-gray-600 leading-relaxed">
-                                        Nuestro equipo de expertos está comprometido con brindar un servicio personalizado, 
-                                        asesorando a cada cliente para encontrar la solución perfecta para sus necesidades.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- ===== TRACTOR ===== -->
+            <g class="truck__cab">
+              <!-- chassis -->
+              <rect x="540" y="242" width="420" height="14" rx="3" fill="#1f252e"/>
+              <!-- air hoses -->
+              <path d="M642 130 C 652 150, 646 175, 662 190" fill="none" stroke="#c8352c" stroke-width="3"/>
+              <path d="M642 140 C 656 162, 650 190, 662 205" fill="none" stroke="#2f6fd0" stroke-width="3"/>
+              <!-- exhaust stack -->
+              <rect x="654" y="30" width="11" height="214" rx="4" fill="url(#gChrome)"/>
+              <rect x="652" y="120" width="15" height="40" rx="3" fill="#2a3039"/>
+              <!-- cab body -->
+              <path d="M668 252 V64 Q668 46 686 46 L770 48 Q812 52 842 78 L872 92 Q884 96 889 108 L920 168 Q960 172 963 192 L966 246 Q966 256 956 256 L668 256 Z" fill="url(#gCab)"/>
+              <!-- roof fairing highlight -->
+              <path d="M676 60 Q680 52 692 52 L768 54 Q806 58 834 80" fill="none" stroke="#5c86c0" stroke-width="3" opacity=".7"/>
+              <!-- sleeper vents -->
+              <g stroke="#0a1c38" stroke-width="2.5" stroke-linecap="round">
+                <line x1="690" y1="120" x2="740" y2="120"/><line x1="690" y1="130" x2="740" y2="130"/><line x1="690" y1="140" x2="740" y2="140"/>
+              </g>
+              <!-- door -->
+              <path d="M782 100 H866 L896 166 L898 238 H782 Z" fill="none" stroke="#0a1c38" stroke-width="2"/>
+              <!-- side window -->
+              <path d="M792 106 H860 L884 156 H792 Z" fill="url(#gGlass)"/>
+              <path d="M800 112 L820 112 L800 140 Z" fill="#fff" opacity=".35"/>
+              <!-- windshield edge + sun visor -->
+              <path d="M872 92 L886 98 L922 166 L913 166 Z" fill="url(#gGlass)" opacity=".9"/>
+              <path d="M788 98 H866 L870 104 H788 Z" fill="#0a1c38"/>
+              <!-- lower fairing -->
+              <path d="M668 222 H964 L966 246 Q966 256 956 256 H668 Z" fill="#0a1a33" opacity=".75"/>
+              <!-- steps -->
+              <rect x="806" y="228" width="40" height="5" rx="2" fill="url(#gChrome)"/>
+              <rect x="806" y="244" width="40" height="5" rx="2" fill="url(#gChrome)"/>
+              <!-- door handle -->
+              <rect x="800" y="176" width="22" height="5" rx="2.5" fill="url(#gChrome)"/>
+              <!-- gold stripe -->
+              <path d="M668 214 H964" stroke="url(#gGold)" stroke-width="6"/>
+              <!-- emblem on door -->
+              <text x="840" y="206" class="truck__door" text-anchor="middle">MANA</text>
+              <!-- mirror -->
+              <path d="M884 122 L904 114" stroke="#1d232b" stroke-width="4" stroke-linecap="round"/>
+              <rect x="900" y="96" width="9" height="40" rx="3" fill="#1d232b"/>
+              <!-- front -->
+              <rect x="952" y="178" width="12" height="50" rx="3" fill="#0a1a33"/>
+              <g stroke="#304a70" stroke-width="2"><line x1="954" y1="188" x2="963" y2="188"/><line x1="954" y1="198" x2="963" y2="198"/><line x1="954" y1="208" x2="963" y2="208"/><line x1="954" y1="218" x2="963" y2="218"/></g>
+              <rect class="truck__headlight" x="950" y="190" width="16" height="12" rx="3" fill="#fff5cc"/>
+              <rect x="908" y="236" width="64" height="20" rx="4" fill="url(#gChrome)"/>
+              <rect x="960" y="240" width="8" height="6" rx="2" fill="#f0a63a"/>
+              <!-- cab roof marker lights -->
+              <circle cx="700" cy="47" r="2.5" fill="#f0a63a"/><circle cx="730" cy="47" r="2.5" fill="#f0a63a"/><circle cx="760" cy="48" r="2.5" fill="#f0a63a"/>
+              <!-- fuel tank + steps -->
+              <rect x="700" y="232" width="92" height="40" rx="14" fill="url(#gChrome)"/>
+              <line x1="716" y1="234" x2="716" y2="270" stroke="#7d8896" stroke-width="2"/>
+              <line x1="776" y1="234" x2="776" y2="270" stroke="#7d8896" stroke-width="2"/>
+              <!-- wheel arches -->
+              <path d="M836 256 A 46 46 0 0 1 928 256 Z" fill="#081427"/>
+              <rect x="598" y="250" width="12" height="44" rx="2" fill="#1a1d22"/>
+            </g>
 
-                    <!-- Visual Content -->
-                    <div class="relative">
-                        <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 text-white shadow-2xl">
-                            <div class="text-center mb-8">
-                                <h3 class="text-2xl font-bold mb-4">Nuestros Valores</h3>
-                                <p class="text-blue-100">Los principios que nos guían</p>
-                            </div>
-                            
-                            <div class="grid grid-cols-2 gap-6">
-                                <div class="text-center">
-                                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                        </svg>
-                                    </div>
-                                    <h4 class="font-bold mb-2">Confianza</h4>
-                                    <p class="text-sm text-blue-100">Relaciones duraderas</p>
-                                </div>
-                                
-                                <div class="text-center">
-                                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                        </svg>
-                                    </div>
-                                    <h4 class="font-bold mb-2">Innovación</h4>
-                                    <p class="text-sm text-blue-100">Soluciones modernas</p>
-                                </div>
-                                
-                                <div class="text-center">
-                                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                                        </svg>
-                                    </div>
-                                    <h4 class="font-bold mb-2">Compromiso</h4>
-                                    <p class="text-sm text-blue-100">Con nuestros clientes</p>
-                                </div>
-                                
-                                <div class="text-center">
-                                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                                        </svg>
-                                    </div>
-                                    <h4 class="font-bold mb-2">Excelencia</h4>
-                                    <p class="text-sm text-blue-100">En cada producto</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Stats Section -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                        <div class="text-4xl font-bold text-blue-600 mb-2">6+</div>
-                        <div class="text-gray-600 font-semibold">Años de Experiencia</div>
-                    </div>
-                    <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                        <div class="text-4xl font-bold text-green-600 mb-2">500+</div>
-                        <div class="text-gray-600 font-semibold">Productos</div>
-                    </div>
-                    <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                        <div class="text-4xl font-bold text-purple-600 mb-2">100+</div>
-                        <div class="text-gray-600 font-semibold">Clientes</div>
-                    </div>
-                    <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                        <div class="text-4xl font-bold text-orange-600 mb-2">24/7</div>
-                        <div class="text-gray-600 font-semibold">Atención</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="categories" class="py-12 sm:py-20 bg-gradient-to-br from-gray-50 to-gray-100">
-            <div class="container mx-auto px-4">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-gray-800 animate-fade-in-up">
-                        Nuestras <span class="text-blue-600">Categorías</span>
-                    </h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto animate-fade-in-up" data-delay="100">
-                        Descubre nuestra amplia gama de productos industriales organizados por categorías especializadas
-                    </p>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">
-                    <!-- Categoría: Pinturería -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="100" style="background-image: url('https://hrcamargo.com.br/wp-content/uploads/elementor/thumbs/tratamento-de-pintura-industrial-r12l5cgvcbt2i0aopbusjuvbyc3okk7le3fagfswog.webp'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-red-500 via-red-600 to-red-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Pinturería</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Amplia gama de pinturas, barnices y productos para acabados de alta calidad
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('pintureria')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="pintureria" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/logo-victoria.png" alt="Logo de Victoria" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Victoria</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-sinteplast.png" alt="Logo de Sinteplast" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Sinteplast</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-tersuave.jpeg" alt="Logo de Tersuave" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Tersuave</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('pintureria')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Ferretería -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="200" style="background-image: url('https://www.snr.com.mx/wp-content/uploads/2023/12/AdobeStock_461987972-scaled-1-1024x516.jpeg'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Ferretería</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Herramientas y accesorios de alta calidad para profesionales
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('ferreteria')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="ferreteria" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/bahco.png" alt="Logo de bahco" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Bahco</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-dewalt.png" alt="Logo de dewalt" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Dewalt</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-milwaukee.jpg" alt="Logo de milwaukee" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Milwaukee</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('ferreteria')" class="text-orange-600 hover:text-orange-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Neumáticos -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="300" style="background-image: url('https://image.made-in-china.com/202f0j00FchqbYIHZRoZ/Backhoe-Tires-12-5-80-18-10-5-80-18-Agricultural-Tyres-12-5X80-18.jpg'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-gray-700 via-gray-800 to-black opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3a9 9 0 019 9 9 9 0 01-9 9 9 9 0 01-9-9 9 9 0 019-9z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6a6 6 0 016 6 6 6 0 01-6 6 6 6 0 01-6-6 6 6 0 016-6z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9a3 3 0 013 3 3 3 0 01-3 3 3 3 0 01-3-3 3 3 0 013-3z"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Neumáticos</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Neumáticos de alta calidad para todo tipo de vehículos y aplicaciones
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('neumaticos')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="neumaticos" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/Bridgestone-Logo.jpg" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Bridgestone</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-pirelli.png" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Pirelli</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-triangle.png" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Triangle</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('neumaticos')" class="text-gray-600 hover:text-gray-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Seguridad Industrial -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="400" style="background-image: url('https://i0.wp.com/www.segusa.com.mx/wp-content/uploads/2023/06/equipo-de-proteccion.png?resize=1000%2C641&ssl=1'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-500 via-yellow-600 to-yellow-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-.825-.378-1.21"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Seguridad Industrial</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Equipos y accesorios para garantizar la seguridad en el trabajo
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('seguridad')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="seguridad" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/Logo3m.png" alt="Logo de 3M" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">3M</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/msa-logo.png" alt="Logo de MSA" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">MSA</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-libus.png" alt="Logo de libus" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Libus</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('seguridad')" class="text-yellow-600 hover:text-yellow-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Lubricantes -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="500" style="background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Lubricantes</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Lubricantes de alta calidad para todo tipo de maquinaria industrial
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('lubricantes')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="lubricantes" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/logo-ypf.png" alt="Logo de ypf" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">YPF</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-shell.jpg" alt="Logo de Shell" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Shell</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-mobil.jpeg" alt="Logo de mobil" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Mobil</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('lubricantes')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Bulonería -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="600" style="background-image: url('https://rodolfovivas.com.ar/wp-content/uploads/Rodolfo-Vivas-Allen-12.9-400x400.jpg'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11V6m0 8h.01M19 10a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Bulonería</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Amplia variedad de tornillos, tuercas, pernos y elementos de fijación
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('buloneria')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver productos
-                            </button>
-                        </div>
-                        <div id="buloneria" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Productos disponibles</h4>
-                                    <ul class="space-y-3">
-                                        <li class="flex items-center">
-                                            <div class="w-8 h-8 bg-gray-200 rounded-lg mr-3 flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
-                                                </svg>
-                                            </div>
-                                            <span class="text-gray-700 font-medium">Tornillos</span>
-                                        </li>
-                                        <li class="flex items-center">
-                                            <div class="w-8 h-8 bg-gray-200 rounded-lg mr-3 flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
-                                                </svg>
-                                            </div>
-                                            <span class="text-gray-700 font-medium">Tuercas</span>
-                                        </li>
-                                        <li class="flex items-center">
-                                            <div class="w-8 h-8 bg-gray-200 rounded-lg mr-3 flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
-                                                </svg>
-                                            </div>
-                                            <span class="text-gray-700 font-medium">Pernos</span>
-                                        </li>
-                                        <li class="flex items-center">
-                                            <div class="w-8 h-8 bg-gray-200 rounded-lg mr-3 flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
-                                                </svg>
-                                            </div>
-                                            <span class="text-gray-700 font-medium">Entre Otros</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <button onclick="toggleBrands('buloneria')" class="text-gray-600 hover:text-gray-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Filtros -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="700" style="background-image: url('https://proautos.com.co/wp-content/uploads/2023/08/%C2%BFPara-que-sirven-los-filtros-de-un-auto_3-1080x675.jpg'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-green-500 via-green-600 to-green-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Filtros</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Filtros de alta calidad para diversos usos industriales y automotrices
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('filtros')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="filtros" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/logo-donaldson.jpeg" alt="Logo de donaldson" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Donaldson</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-man.png" alt="Logo de mann" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Mann</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-fleetguard.png" alt="Logo de fleetguard" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Fleetguard</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('filtros')" class="text-green-600 hover:text-green-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Lámparas -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="800" style="background-image: url('https://revistaseguridadminera.com/wp-content/uploads/2017/08/Que-se-debe-considerar-para-una-apropiada-iluminacion-en-instalaciones-industriales.jpg'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500 via-purple-600 to-purple-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Lámparas</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Iluminación de calidad para entornos industriales y comerciales
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('lamparas')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="lamparas" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/logo-osram.webp" alt="Logo de osram" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Osram</span>
-                                </li>
-                                <li class="flex items-center">
-                                            <img src="logos/logo-phillips.png" alt="Logo de phillips" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">Phillips</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('lamparas')" class="text-purple-600 hover:text-purple-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Categoría: Mangueras y Acoples -->
-                    <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-4 animate-fade-in-up" data-delay="900" style="background-image: url('https://umc.com.co/wp-content/uploads/2024/10/acoples-para-mangueras.png'); background-size: cover; background-position: center;">
-                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="absolute inset-0 bg-black opacity-30 group-hover:opacity-20 transition-opacity duration-500"></div>
-                        <div class="relative p-8 text-white h-80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                <!-- Manguera horizontal -->
-                                <rect x="4" y="10" width="16" height="4" rx="2" fill="currentColor" opacity="0.3"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16"/>
-                                <!-- Acople izquierdo -->
-                                <circle cx="4" cy="12" r="3" stroke-width="2"/>
-                                <!-- Acople derecho -->
-                                <circle cx="20" cy="12" r="3" stroke-width="2"/>
-                                <!-- Líneas de conexión en acoples -->
-                                <line x1="4" y1="9" x2="4" y2="7" stroke-width="2"/>
-                                <line x1="4" y1="15" x2="4" y2="17" stroke-width="2"/>
-                                <line x1="20" y1="9" x2="20" y2="7" stroke-width="2"/>
-                                <line x1="20" y1="15" x2="20" y2="17" stroke-width="2"/>
-                            </svg>
-                                    </div>
-                                    <h3 class="text-2xl font-bold">Mangueras y Acoples</h3>
-                                </div>
-                                <p class="text-white text-opacity-90 mb-6 leading-relaxed">
-                                    Soluciones completas en mangueras y sistemas de conexión industrial
-                                </p>
-                            </div>
-                            <button onclick="toggleBrands('mangueras')" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30">
-                                Ver marcas destacadas
-                            </button>
-                        </div>
-                        <div id="mangueras" class="hidden absolute inset-0 bg-white bg-opacity-95 backdrop-blur-sm p-6 rounded-2xl">
-                            <div class="h-full flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-xl mb-4 text-gray-800">Marcas destacadas</h4>
-                                    <ul class="space-y-3">
-                                <li class="flex items-center">
-                                            <img src="logos/DICA.png" alt="Logo de DICA" class="w-8 h-8 mr-3 rounded-lg">
-                                            <span class="text-gray-700 font-medium">DICA</span>
-                                </li>
-                            </ul>
-                                </div>
-                                <button onclick="toggleBrands('mangueras')" class="text-orange-600 hover:text-orange-800 font-semibold text-sm">
-                                    ← Volver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Brands Section -->
-        <section id="brands" class="py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 relative overflow-hidden">
-            <!-- Background decoration -->
-            <div class="absolute inset-0 bg-black/20"></div>
-            <div class="absolute top-0 left-0 w-full h-full">
-                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
-                <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
-                        </div>
-            
-            <div class="container mx-auto px-6 relative z-10">
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-md text-white rounded-full text-sm font-semibold mb-6">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        Marcas de Confianza
-                        </div>
-                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-                        Marcas <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Destacadas</span>
-                    </h2>
-                    <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                        Trabajamos con las mejores marcas del mercado para garantizar la máxima calidad
-                    </p>
-                        </div>
-
-                <!-- Brands Carousel -->
-                <div class="relative mb-16">
-                    <!-- Navigation Arrows - Left -->
-                    <button onclick="moveCarousel(-1)" class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white/10 backdrop-blur-md rounded-full p-3 border border-white/20 hover:bg-white/20 transition-all duration-300 z-10">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </button>
-
-                    <!-- Navigation Arrows - Right -->
-                    <button onclick="moveCarousel(1)" class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white/10 backdrop-blur-md rounded-full p-3 border border-white/20 hover:bg-white/20 transition-all duration-300 z-10">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </button>
-
-                    <!-- Carousel Container -->
-                    <div id="brandsCarouselViewport" class="overflow-hidden px-16">
-                        <div class="flex transition-transform duration-500 ease-in-out" id="brandsCarousel">
-                        <!-- Brand 1 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                            <div class="flex items-center justify-center h-20">
-                                <img src="logos/Logo3m.png" alt="Bridgestone" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                            </div>
-                            <p class="text-center text-white font-semibold mt-4 text-sm">3M</p>
-                            </div>
-                        <!-- Brand 2 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/Bridgestone-Logo.jpg" alt="Bridgestone" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Bridgestone</p>
-                        </div>
-                        
-                        <!-- Brand 3 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/bahco.png" alt="Bahco" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Bahco</p>
-                    </div>
-
-                        <!-- Brand 4 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/msa-logo.png" alt="MSA" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">MSA</p>
-                    </div>
-
-                        <!-- Brand 5 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/firestone.png" alt="Firestone" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Firestone</p>
-                    </div>
-
-                        <!-- Brand 6 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/kumho logo.png" alt="Kumho Tire" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Kumho Tire</p>
-                    </div>
-
-                        <!-- Brand 7 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/logo-dewalt.png" alt="Dewalt" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Dewalt</p>
-                    </div>
-
-                        <!-- Brand 8 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/logo-milwaukee.jpg" alt="Milwaukee" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Milwaukee</p>
-                    </div>
-
-                        <!-- Brand 9 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/logo-shell.jpg" alt="Shell" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Shell</p>
-                    </div>
-
-                        <!-- Brand 10 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/logo-ypf.png" alt="YPF" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">YPF</p>
-                    </div>
-
-                        <!-- Brand 11 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                        <div class="flex items-center justify-center h-20">
-                            <img src="logos/logo-osram.webp" alt="Osram" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                        </div>
-                        <p class="text-center text-white font-semibold mt-4 text-sm">Osram</p>
-                    </div>
-
-                        <!-- Brand 12 -->
-                        <div class="group bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl flex-shrink-0 w-48 mx-4">
-                            <div class="flex items-center justify-center h-20">
-                                <img src="logos/logo-phillips.png" alt="Phillips" class="h-12 w-auto group-hover:scale-110 transition-transform duration-300">
-                            </div>
-                            <p class="text-center text-white font-semibold mt-4 text-sm">Phillips</p>
-                        </div>
-                        </div>
-                    </div>
-
-                    <!-- Dots Indicator -->
-                    <div id="brandsCarouselDots" class="flex justify-center mt-8 space-x-2"></div>
-                </div>
-
-                <!-- CTA Section -->
-                <div class="text-center">
-                    <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
-                        <h3 class="text-2xl font-bold text-white mb-4">¿No encuentras tu marca?</h3>
-                        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-                            Trabajamos con más de 50 marcas reconocidas. Si no ves la marca que necesitas, contáctanos y te ayudaremos a encontrarla.
-                        </p>
-                        <a href="https://wa.me/+5492975815516" target="_blank" class="inline-flex items-center px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-green-500/25">
-                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                            </svg>
-                            Consultar Disponibilidad
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Clients Section -->
-        <section id="clients" class="py-20 bg-gradient-to-br from-gray-50 via-white to-blue-50 relative overflow-hidden">
-            <!-- Background decoration -->
-            <div class="absolute top-0 left-0 w-full h-full">
-                <div class="absolute top-1/4 right-0 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl -translate-y-48 translate-x-48"></div>
-                <div class="absolute bottom-1/4 left-0 w-96 h-96 bg-green-100/30 rounded-full blur-3xl translate-y-48 -translate-x-48"></div>
-            </div>
-            
-            <div class="container mx-auto px-6 relative z-10">
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-semibold mb-6">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                        </svg>
-                        Nuestros Clientes
-                    </div>
-                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-                        Empresas que <span class="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">Confían en Nosotros</span>
-                    </h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Trabajamos con empresas líderes en diversos sectores industriales, brindando soluciones confiables y de calidad
-                    </p>
-                </div>
-
-                <!-- Clients Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-16">
-                    <!-- Client 1 - Newmont -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                            
-                            <img src="logo_empresas_clientes/Newmont_logo.png" alt="Newmont" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Newmont</p>
-                        <p class="text-center text-gray-500 text-xs">Minería</p>
-                    </div>
-
-                    <!-- Client 2 - Minera Santa Cruz -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                           
-                             <img src="logo_empresas_clientes/minera_santa_cruz_logo.jpeg" alt="Minera Santa Cruz" class="h-12 w-auto">
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Minera Santa Cruz</p>
-                        <p class="text-center text-gray-500 text-xs">Minería</p>
-                    </div>
-
-                    <!-- Client 3 - Hochschild -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                            
-                            <img src="logo_empresas_clientes/Hochschild_Mining_logo.svg.png" alt="Hochschild" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Hochschild</p>
-                        <p class="text-center text-gray-500 text-xs">Minería</p>
-                    </div>
-
-                    <!-- Client 4 - Pan American Silver -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                            
-                            <img src="logo_empresas_clientes/panAmerican_logo.jpeg" alt="Pan American Silver" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Pan American Silver</p>
-                        <p class="text-center text-gray-500 text-xs">Minería</p>
-                    </div>
-
-                    <!-- Client 5 - Don Nicolas -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                           
-                             <img src="logo_empresas_clientes/DonNicolas_logo.jpeg" alt="Don Nicolas" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Don Nicolas</p>
-                        <p class="text-center text-gray-500 text-xs">Minería</p>
-                    </div>
-
-                    <!-- Client 6 - Patagonia Gold -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                            
-                             <img src="logo_empresas_clientes/Patagoniagold_logo.png" alt="Patagonia Gold" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Patagonia Gold</p>
-                        <p class="text-center text-gray-500 text-xs">Minería</p>
-                    </div>
-
-                    <!-- Client 7 - Andemira -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                            
-                             <img src="logos/andemiralogochico2.jpeg" alt="Andemira" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">Andemira</p>
-                        <p class="text-center text-gray-500 text-xs">Construcción</p>
-                    </div>
-
-                    <!-- Client 8 - BWT -->
-                    <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                        <div class="flex items-center justify-center h-20">
-                            <!-- Logo placeholder - Replace with actual logo -->
-                           
-                            <img src="logos/bwtlogoprueba.jpeg" alt="BWT" class="h-12 w-auto"> 
-                        </div>
-                        <p class="text-center text-gray-700 font-semibold mt-4 text-sm">BWT</p>
-                        <p class="text-center text-gray-500 text-xs">Construcción y Servicios</p>
-                    </div>
-                </div>
-
-                <!-- Testimonials Section -->
-               <!--  <div class="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-12 text-white text-center">
-                    <h3 class="text-3xl font-bold mb-8">Lo que dicen nuestros clientes</h3>
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6">
-                            <div class="text-yellow-400 mb-4">
-                                <svg class="w-8 h-8 mx-auto" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                                </svg>
-                            </div>
-                            <p class="text-blue-100 mb-4 italic">"Excelente servicio y productos de calidad. Siempre cumplen con los tiempos de entrega en nuestros proyectos mineros."</p>
-                            <p class="font-semibold">- Gerente de Compras, Newmont</p>
-                        </div>
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6">
-                            <div class="text-yellow-400 mb-4">
-                                <svg class="w-8 h-8 mx-auto" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                                </svg>
-                            </div>
-                            <p class="text-blue-100 mb-4 italic">"Confiamos en Insumos Mana para todos nuestros suministros industriales. Son muy profesionales y confiables."</p>
-                            <p class="font-semibold">- Director Técnico, Minera Santa Cruz</p>
-                        </div>
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6">
-                            <div class="text-yellow-400 mb-4">
-                                <svg class="w-8 h-8 mx-auto" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                                </svg>
-                            </div>
-                            <p class="text-blue-100 mb-4 italic">"El asesoramiento técnico que brindan es invaluable para nuestros proyectos de construcción. Los recomendamos sin dudar."</p>
-                            <p class="font-semibold">- Jefe de Mantenimiento, Andemira</p>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-        </section> 
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 bg-gradient-to-br from-gray-50 via-white to-blue-50 relative overflow-hidden">
-            <!-- Background decoration -->
-            <div class="absolute top-0 left-0 w-full h-full">
-                <div class="absolute top-1/4 right-0 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl -translate-y-48 translate-x-48"></div>
-                <div class="absolute bottom-1/4 left-0 w-96 h-96 bg-purple-100/30 rounded-full blur-3xl translate-y-48 -translate-x-48"></div>
-            </div>
-            
-            <div class="container mx-auto px-6 relative z-10">
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                        </svg>
-                        Contacto
-                    </div>
-                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-                        Contáctanos <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Ahora</span>
-                    </h2>
-                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Estamos aquí para ayudarte. Envíanos tu consulta y te responderemos en menos de 24 horas.
-                    </p>
-                </div>
-
-                <div class="grid lg:grid-cols-2 gap-16">
-                    <!-- Contact Info -->
-                    <div class="space-y-8">
-                    <div>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Información de Contacto</h3>
-                            <div class="space-y-6">
-                                <!-- Phone -->
-                                <div class="flex items-start space-x-4">
-                                    <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-                                        </svg>
-                    </div>
-                    <div>
-                                        <h4 class="font-bold text-gray-900 mb-2">Teléfono</h4>
-                                        <p class="text-gray-600">+54 9 297 581-5516</p>
-                                        <p class="text-sm text-gray-500">Disponible 24/7</p>
-                                    </div>
-                                </div>
-
-                                <!-- Email -->
-                                <div class="flex items-start space-x-4">
-                                    <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                        </svg>
-                    </div>
-                    <div>
-                                        <h4 class="font-bold text-gray-900 mb-2">Email</h4>
-                                        <p class="text-gray-600">ventas@insumosmana.com</p>
-                                        <p class="text-sm text-gray-500">Respuesta en 24 horas</p>
-                                    </div>
-                                </div>
-
-                                <!-- Location -->
-                                <div class="flex items-start space-x-4">
-                                    <div class="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                        </svg>
-                    </div>
-                    <div>
-                                        <h4 class="font-bold text-gray-900 mb-2">Ubicación</h4>
-                                        <p class="text-gray-600">Los Antiguos, Santa Cruz, Argentina</p>
-                                        <p class="text-sm text-gray-500">Servicio en toda la región</p>
-                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Quick Actions -->
-                        <div class="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-8 text-white">
-                            <h4 class="text-xl font-bold mb-4">¿Necesitas una cotización rápida?</h4>
-                            <p class="text-blue-100 mb-6">Contáctanos por WhatsApp para una respuesta inmediata.</p>
-                            <a href="https://wa.me/+5492975815516" target="_blank" class="inline-flex items-center px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
-                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                                </svg>
-                                Contactar por WhatsApp
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Contact Form -->
-                    <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Envíanos un Mensaje</h3>
-                        <form id="contactForm" action="https://formspree.io/f/xovkkzyy" method="POST" class="space-y-6">
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div>
-                                    <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Nombre *</label>
-                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
-                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300">
-                                </div>
-                            </div>
-                            
-                            <div>
-                                <label for="company" class="block text-sm font-semibold text-gray-700 mb-2">Empresa</label>
-                                <input type="text" id="company" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300">
-                            </div>
-                            
-                            <div>
-                                <label for="subject" class="block text-sm font-semibold text-gray-700 mb-2">Asunto</label>
-                                <select id="subject" name="subject" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300">
-                                    <option value="">Selecciona un asunto</option>
-                                    <option value="cotizacion">Cotización</option>
-                                    <option value="consulta">Consulta General</option>
-                                    <option value="producto">Información de Producto</option>
-                                    <option value="otro">Otro</option>
-                                </select>
-                            </div>
-                            
-                            <div>
-                                <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Mensaje *</label>
-                                <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 resize-none" placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
-                            </div>
-                            
-                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-                                <span class="flex items-center justify-center space-x-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                                    </svg>
-                                    <span>Enviar Mensaje</span>
-                                </span>
-                            </button>
-                </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white relative overflow-hidden">
-        <!-- Background decoration -->
-        <div class="absolute inset-0 bg-black/20"></div>
-        <div class="absolute top-0 left-0 w-full h-full">
-            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
-                </div>
-        
-        <div class="container mx-auto px-6 py-16 relative z-10">
-            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
-                <!-- Company Info -->
-                <div class="lg:col-span-1">
-                    <div class="flex items-center space-x-3 mb-6">
-                        <img src="logos/logo1.jpeg" alt="Insumos Mana" class="h-12 w-auto">
-                        <div>
-                            <h3 class="text-2xl font-bold">Insumos Mana</h3>
-                            <p class="text-blue-300 text-sm">Soluciones Industriales</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-300 mb-6 leading-relaxed">
-                        Líderes en la distribución de insumos industriales con más de 6 años de experiencia, 
-                        brindando soluciones confiables a empresas de todos los tamaños.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="https://wa.me/+5492975815516" target="_blank" class="w-10 h-10 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                            </svg>
-                        </a>
-                        <a href="mailto:ventas@insumosmana.com" class="w-10 h-10 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h4 class="text-xl font-bold mb-6">Enlaces Rápidos</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center group">
-                            <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                            Quiénes Somos
-                        </a></li>
-                        <li><a href="#categories" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center group">
-                            <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                            Categorías
-                        </a></li>
-                        <li><a href="catalogo.html" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center group">
-                            <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                            Catálogo de productos
-                        </a></li>
-                        <li><a href="#brands" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center group">
-                            <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                            Marcas
-                        </a></li>
-                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center group">
-                            <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                            Contacto
-                        </a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact Info -->
-                <div>
-                    <h4 class="text-xl font-bold mb-6">Contacto</h4>
-                    <div class="space-y-4">
-                        <div class="flex items-start space-x-3">
-                            <svg class="w-5 h-5 text-green-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-                            </svg>
-                            <div>
-                                <p class="text-gray-300">+54 9 297 581-5516</p>
-                                <p class="text-sm text-gray-400">Respuesta inmediata</p>
-                </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <svg class="w-5 h-5 text-blue-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                            <div>
-                                <p class="text-gray-300">ventas@insumosmana.com</p>
-                                <p class="text-sm text-gray-400">Respuesta en 24 horas</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <svg class="w-5 h-5 text-purple-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                            <div>
-                                <p class="text-gray-300">Los Antiguos, Santa Cruz</p>
-                                <p class="text-sm text-gray-400">Argentina</p>
-                </div>
-            </div>
-                    </div>
-                </div>
-
-                <!-- Services -->
-                <div>
-                    <h4 class="text-xl font-bold mb-6">Nuestros Servicios</h4>
-                    <ul class="space-y-3">
-                        <li class="text-gray-300 flex items-center">
-                            <svg class="w-4 h-4 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            Venta de Insumos Industriales
-                        </li>
-                        <li class="text-gray-300 flex items-center">
-                            <svg class="w-4 h-4 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            Asesoramiento Técnico
-                        </li>
-                        <li class="text-gray-300 flex items-center">
-                            <svg class="w-4 h-4 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            Cotizaciones Personalizadas
-                        </li>
-                        <li class="text-gray-300 flex items-center">
-                            <svg class="w-4 h-4 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            Entrega Rápida
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Bottom Bar -->
-            <div class="border-t border-white/10 mt-12 pt-8">
-                <div class="flex flex-col md:flex-row justify-between items-center">
-                    <div class="text-gray-400 text-sm mb-4 md:mb-0">
-                <p>&copy; 2025 Insumos Mana. Todos los derechos reservados.</p>
-                    </div>
-                    <div class="flex items-center space-x-6 text-sm text-gray-400">
-                        
-                    </div>
-                </div>
-            </div>
+            <!-- ===== WHEELS ===== -->
+            <g class="truck__wheels">
+              <g transform="translate(140 266)"><g class="spin"><use href="#wheel"/></g></g>
+              <g transform="translate(222 266)"><g class="spin"><use href="#wheel"/></g></g>
+              <g transform="translate(560 266)"><g class="spin"><use href="#wheel"/></g></g>
+              <g transform="translate(646 266)"><g class="spin"><use href="#wheel"/></g></g>
+              <g transform="translate(882 266)"><g class="spin"><use href="#wheel"/></g></g>
+            </g>
+          </svg>
         </div>
-    </footer>
+      </div>
 
-    <div id="quoteModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2 class="text-2xl font-bold mb-4 text-black animate-fade-in-up">Solicitar Cotización</h2>
-            <form id="quoteForm" action="https://formspree.io/f/xovkkzyy" method="POST">
-                <div class="mb-4">
-                    <label for="quoteName" class="block text-sm font-medium text-gray-700">Nombre</label>
-                    <input type="text" id="quoteName" name="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gray-300 focus:ring focus:ring-gray-200 focus:ring-opacity-50">
-                </div>
-                <div class="mb-4">
-                    <label for="quoteEmail" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
-                    <input type="email" id="quoteEmail" name="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                </div>
-                <div class="mb-4">
-                    <label for="quoteCompany" class="block text-sm font-medium text-gray-700">Empresa</label>
-                    <input type="text" id="quoteCompany" name="company" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                </div>
-                <div class="mb-4">
-                    <label for="quoteProduct" class="block text-sm font-medium text-gray-700">Producto de interés</label>
-                    <input type="text" id="quoteProduct" name="product" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                </div>
-                <div class="mb-4">
-                    <label for="quoteMessage" class="block text-sm font-medium text-gray-700">Mensaje o detalles adicionales</label>
-                    <textarea id="quoteMessage" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
-                </div>
-                
-            </form>
-        </div>
-        <div id="flash-messages" class="flash-messages" ></div>
+    </section>
+
     </div>
 
-    <!-- Fixed buttons container -->
-        <div class="fixed bottom-4 right-4 z-50 flex flex-col space-y-4">
-            <!-- WhatsApp button -->
-            <a href="https://wa.me/+5492975815516?text=Hola,%20me%20gustaría%20obtener%20más%20información" 
-               target="_blank" 
-               class="flex items-center justify-center bg-green-500 hover:bg-green-600 text-white w-12 h-12 rounded-full shadow-lg transition duration-300 ml-auto hover:scale-110 transform hover:rotate-12 animate-bounce-in">
-                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-            </a>
-        
+    <!-- NOSOTROS -->
+    <section class="section about" id="nosotros">
+      <div class="wrap about__grid">
+        <div class="reveal">
+          <p class="kicker">Quiénes somos</p>
+          <h2 class="h2">Una empresa familiar de Santa Cruz, al servicio de la industria.</h2>
+        </div>
+        <div class="about__text reveal" style="--d:1">
+          <p>Desde 2018 abastecemos de insumos industriales a yacimientos, obras y talleres de la Patagonia. Nacimos en Los Antiguos para resolver algo concreto: conseguir productos de calidad, rápido, lejos de los grandes centros.</p>
+          <p>Trabajamos con marcas reconocidas, armamos cada pedido a medida y hablás directamente con quien lo prepara.</p>
+        </div>
+      </div>
+
+      <div class="wrap stats">
+        <div class="stat reveal" style="--d:0"><span class="stat__num"><span data-count="2018" data-years>0</span>+</span><span class="stat__label">años en el rubro</span></div>
+        <div class="stat reveal" style="--d:1"><span class="stat__num"><span data-count="500">0</span>+</span><span class="stat__label">productos</span></div>
+        <div class="stat reveal" style="--d:2"><span class="stat__num"><span data-count="100">0</span>+</span><span class="stat__label">clientes</span></div>
+        <div class="stat reveal" style="--d:3"><span class="stat__num">24/7</span><span class="stat__label">atención por WhatsApp</span></div>
+      </div>
+
+      <div class="wrap pillars">
+        <div class="pillar reveal" style="--d:0">
+          <h3>Experiencia en el sector</h3>
+          <p>Conocemos las exigencias de la minería y el petróleo: normas, plazos y la logística de la meseta.</p>
+        </div>
+        <div class="pillar reveal" style="--d:1">
+          <h3>Marcas originales</h3>
+          <p>Trabajamos con fabricantes reconocidos. Lo que pedís es lo que llega, con su garantía.</p>
+        </div>
+        <div class="pillar reveal" style="--d:2">
+          <h3>Atención directa</h3>
+          <p>Asesoramiento técnico y cotizaciones a medida, sin intermediarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="section section--dark cats" id="categorias">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker kicker--light">Categorías</p>
+            <h2 class="h2">Todo lo que tu operación necesita, en un solo proveedor.</h2>
+          </div>
+          <a href="catalogo.html" class="btn btn--gold">Ver catálogo completo</a>
+        </div>
+        <div class="cats__grid" id="catsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CÓMO TRABAJAMOS -->
+    <section class="route" id="como-trabajamos">
+      <div class="route__sticky">
+        <div class="wrap route__head">
+          <p class="kicker">Cómo trabajamos</p>
+          <h2 class="h2">Del pedido a tu operación.</h2>
         </div>
 
+        <div class="route__stage">
+          <div class="route__road">
+            <div class="route__fill" id="routeFill"></div>
+            <span class="route__pin" style="--x:6%"></span>
+            <span class="route__pin" style="--x:35%"></span>
+            <span class="route__pin" style="--x:64%"></span>
+            <span class="route__pin" style="--x:93%"></span>
+          </div>
+          <div class="route__truck" id="routeTruck"></div>
+        </div>
+
+        <div class="wrap route__steps" id="routeSteps">
+          <div class="step">
+            <h3><span>1.</span> Consulta</h3>
+            <p>Nos escribís por WhatsApp, mail o el formulario. Un código, la marca o una foto alcanzan.</p>
+          </div>
+          <div class="step">
+            <h3><span>2.</span> Cotización</h3>
+            <p>Te enviamos precio, alternativas y plazo de entrega por escrito.</p>
+          </div>
+          <div class="step">
+            <h3><span>3.</span> Preparación</h3>
+            <p>Armamos el pedido y controlamos cada ítem antes de despachar.</p>
+          </div>
+          <div class="step">
+            <h3><span>4.</span> Entrega</h3>
+            <p>Llevamos los insumos a tu yacimiento, obra o taller en la región.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARCAS -->
+    <section class="section brands" id="marcas">
+      <div class="wrap section-head reveal">
+        <div>
+          <p class="kicker">Marcas</p>
+          <h2 class="h2">Trabajamos con marcas líderes.</h2>
+        </div>
+        <p class="section-head__aside">¿No ves la que buscás? Consultanos: conseguimos otras marcas a pedido.</p>
+      </div>
+      <div class="marquee"><div class="marquee__track" id="brandsA"></div></div>
+      <div class="marquee marquee--reverse"><div class="marquee__track" id="brandsB"></div></div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="section clients" id="clientes">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Clientes</p>
+            <h2 class="h2">Empresas que confían en nosotros.</h2>
+          </div>
+        </div>
+
+        <div class="clients__grid">
+          <figure class="client reveal" style="--d:0"><img src="logo_empresas_clientes/Newmont_logo.png" alt="Newmont"></figure>
+          <figure class="client reveal" style="--d:1"><img src="logo_empresas_clientes/minera_santa_cruz_logo.jpeg" alt="Minera Santa Cruz"></figure>
+          <figure class="client reveal" style="--d:2"><img src="logo_empresas_clientes/Hochschild_Mining_logo.svg.png" alt="Hochschild Mining"></figure>
+          <figure class="client reveal" style="--d:3"><img src="logo_empresas_clientes/panAmerican_logo.jpeg" alt="Pan American Silver"></figure>
+          <figure class="client reveal" style="--d:0"><img src="logo_empresas_clientes/DonNicolas_logo.jpeg" alt="Don Nicolás"></figure>
+          <figure class="client reveal" style="--d:1"><img src="logo_empresas_clientes/Patagoniagold_logo.png" alt="Patagonia Gold"></figure>
+          <figure class="client reveal" style="--d:2"><img src="logos/andemiralogochico2.jpeg" alt="Andemira"></figure>
+          <figure class="client reveal" style="--d:3"><img src="logos/bwtlogoprueba.jpeg" alt="BWT"></figure>
+        </div>
+
+        <div class="quotes">
+          <blockquote class="quote reveal" style="--d:0">
+            <p>“Excelente servicio y productos de calidad. Siempre cumplen con los tiempos de entrega en nuestros proyectos mineros.”</p>
+            <footer>Gerente de Compras, Newmont</footer>
+          </blockquote>
+          <blockquote class="quote reveal" style="--d:1">
+            <p>“Confiamos en Insumos Mana para todos nuestros suministros industriales. Son muy profesionales y confiables.”</p>
+            <footer>Director Técnico, Minera Santa Cruz</footer>
+          </blockquote>
+          <blockquote class="quote reveal" style="--d:2">
+            <p>“El asesoramiento técnico que brindan es invaluable para nuestros proyectos de construcción. Los recomendamos sin dudar.”</p>
+            <footer>Jefe de Mantenimiento, Andemira</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contact" id="contacto">
+      <div class="wrap contact__grid">
+        <div class="reveal">
+          <p class="kicker">Contacto</p>
+          <h2 class="h2">Pedí tu cotización.</h2>
+          <p class="contact__intro">Contanos qué necesitás y te respondemos en menos de 24 horas. Para algo urgente, escribinos por WhatsApp.</p>
+
+          <dl class="contact__list">
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5492975815516" target="_blank" rel="noopener">+54 9 297 581-5516</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:ventas@insumosmana.com">ventas@insumosmana.com</a></dd></div>
+            <div><dt>Ubicación</dt><dd>Los Antiguos, Santa Cruz, Argentina</dd></div>
+          </dl>
+        </div>
+
+        <form class="form reveal" id="contactForm" action="https://formspree.io/f/xovkkzyy" method="POST" style="--d:1">
+          <div class="form__row">
+            <label class="field"><span>Nombre</span><input type="text" name="name" required autocomplete="name"></label>
+            <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>Empresa <em>(opcional)</em></span><input type="text" name="company" autocomplete="organization"></label>
+            <label class="field"><span>Asunto</span>
+              <select name="subject">
+                <option value="cotizacion">Cotización</option>
+                <option value="producto">Información de producto</option>
+                <option value="consulta">Consulta general</option>
+                <option value="otro">Otro</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Mensaje</span><textarea name="message" rows="5" required></textarea></label>
+          <button type="submit" class="btn btn--navy btn--block"><span class="btn__label">Enviar consulta</span></button>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand__mark"><img src="logos/logo1.jpeg" alt=""></span>
+            <span class="brand__name">Insumos Mana</span>
+          </a>
+          <p class="footer__about">Distribuidora de insumos industriales para minería, petróleo, construcción y transporte en la Patagonia.</p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <a href="#nosotros">Nosotros</a><a href="#categorias">Categorías</a><a href="#marcas">Marcas</a><a href="catalogo.html">Catálogo</a><a href="#contacto">Contacto</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a href="https://wa.me/5492975815516" target="_blank" rel="noopener">+54 9 297 581-5516</a>
+          <a href="mailto:ventas@insumosmana.com">ventas@insumosmana.com</a>
+          <span>Los Antiguos, Santa Cruz</span>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <span>Venta de insumos industriales</span><span>Asesoramiento técnico</span><span>Cotizaciones a medida</span><span>Entregas en la región</span>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Insumos Mana</span>
+        <a href="#top">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5492975815516?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.49-8.41"/></svg>
+  </a>
 
 
-    <script>
-        // Mobile menu toggle
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const menuIcon = document.getElementById('menuIcon');
-            const closeIcon = document.getElementById('closeIcon');
-            
-            mobileMenu.classList.toggle('hidden');
-            
-            // Toggle icons
-            if (mobileMenu.classList.contains('hidden')) {
-                menuIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-            } else {
-                menuIcon.classList.add('hidden');
-                closeIcon.classList.remove('hidden');
-            }
-        }
-
-        function closeMobileMenu() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const menuIcon = document.getElementById('menuIcon');
-            const closeIcon = document.getElementById('closeIcon');
-            
-            mobileMenu.classList.add('hidden');
-            menuIcon.classList.remove('hidden');
-            closeIcon.classList.add('hidden');
-        }
-
-        // Add this before the closing script tag
-        // Add toggle brands functionality
-        function toggleBrands(categoryId) {
-            const brandsDiv = document.getElementById(categoryId);
-            if (brandsDiv) {
-                if (brandsDiv.classList.contains('hidden')) {
-                    // Close all other brand divs first
-                    document.querySelectorAll('[id$="eria"], #lamparas, #filtros, #neumaticos, #seguridad, #lubricantes').forEach(div => {
-                        if (div.id !== categoryId) {
-                            div.classList.add('hidden');
-                        }
-                    });
-                    // Open the selected one
-                    brandsDiv.classList.remove('hidden');
-                } else {
-                    // Close the selected one
-                    brandsDiv.classList.add('hidden');
-                }
-            }
-        }
-
-        // Carousel functionality (infinite loop)
-        let currentSlide = 0;
-        let currentIndex = 0;
-        let lastItemsPerView = null;
-        let brandsAutoTimer = null;
-
-        function getBrandsElements() {
-            const carousel = document.getElementById('brandsCarousel');
-            const viewport = document.getElementById('brandsCarouselViewport');
-            const dotsContainer = document.getElementById('brandsCarouselDots');
-
-            if (!carousel || !viewport || !dotsContainer) {
-                return null;
-            }
-
-            return { carousel, viewport, dotsContainer };
-        }
-
-        function getItemMetrics(carousel, viewport) {
-            const firstItem = carousel.querySelector('[data-clone="false"], :not([data-clone])');
-            if (!firstItem) return null;
-
-            const itemStyle = window.getComputedStyle(firstItem);
-            const itemWidth = firstItem.getBoundingClientRect().width
-                + parseFloat(itemStyle.marginLeft)
-                + parseFloat(itemStyle.marginRight);
-            const viewportWidth = viewport.getBoundingClientRect().width;
-            const itemsPerView = Math.max(1, Math.floor(viewportWidth / itemWidth));
-
-            return { itemWidth, itemsPerView };
-        }
-
-        function clearClones(carousel) {
-            carousel.querySelectorAll('[data-clone="true"]').forEach(node => node.remove());
-        }
-
-        function renderDots(totalSlides) {
-            const elements = getBrandsElements();
-            if (!elements) return;
-            const { dotsContainer } = elements;
-
-            if (dotsContainer.dataset.count === String(totalSlides)) {
-                return;
-            }
-
-            dotsContainer.innerHTML = '';
-            dotsContainer.dataset.count = String(totalSlides);
-
-            for (let i = 0; i < totalSlides; i++) {
-                const dot = document.createElement('button');
-                dot.className = 'w-3 h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 carousel-dot';
-                dot.addEventListener('click', () => goToSlide(i));
-                dotsContainer.appendChild(dot);
-            }
-        }
-
-        function updateDots(totalSlides) {
-            const dots = document.querySelectorAll('#brandsCarouselDots .carousel-dot');
-            dots.forEach((dot, index) => {
-                if (index === currentSlide) {
-                    dot.classList.add('active');
-                    dot.classList.remove('bg-white/30');
-                    dot.classList.add('bg-white/60');
-                } else {
-                    dot.classList.remove('active');
-                    dot.classList.remove('bg-white/60');
-                    dot.classList.add('bg-white/30');
-                }
-            });
-        }
-
-        function setCarouselTransform(carousel, translateX, animate) {
-            if (!animate) {
-                carousel.style.transition = 'none';
-                carousel.style.transform = `translateX(${translateX}px)`;
-                carousel.offsetHeight;
-                carousel.style.transition = 'transform 0.5s ease-in-out';
-                return;
-            }
-            carousel.style.transform = `translateX(${translateX}px)`;
-        }
-
-        function syncSlideState(totalSlides, itemsPerView, totalItems) {
-            const slideIndex = Math.floor((currentIndex - itemsPerView) / itemsPerView);
-            const normalized = ((slideIndex % totalSlides) + totalSlides) % totalSlides;
-            currentSlide = normalized;
-            renderDots(totalSlides);
-            updateDots(totalSlides);
-        }
-
-        function setupBrandsCarousel() {
-            const elements = getBrandsElements();
-            if (!elements) return;
-
-            const { carousel, viewport } = elements;
-            const originalItems = Array.from(carousel.children).filter(item => item.dataset.clone !== 'true');
-
-            if (!originalItems.length) return;
-
-            const metrics = getItemMetrics(carousel, viewport);
-            if (!metrics) return;
-
-            const { itemWidth, itemsPerView } = metrics;
-            const totalItems = originalItems.length;
-            const totalSlides = Math.max(1, Math.ceil(totalItems / itemsPerView));
-
-            if (lastItemsPerView === itemsPerView && carousel.dataset.infiniteReady === 'true') {
-                updateBrandsCarousel();
-                return;
-            }
-
-            lastItemsPerView = itemsPerView;
-            clearClones(carousel);
-
-            carousel.style.transition = 'transform 0.5s ease-in-out';
-
-            if (totalItems <= itemsPerView) {
-                currentIndex = 0;
-                currentSlide = 0;
-                renderDots(1);
-                updateDots(1);
-                setCarouselTransform(carousel, 0, false);
-                return;
-            }
-
-            const clonesBefore = originalItems.slice(-itemsPerView).map(item => {
-                const clone = item.cloneNode(true);
-                clone.dataset.clone = 'true';
-                return clone;
-            });
-
-            clonesBefore.forEach(clone => carousel.insertBefore(clone, carousel.firstChild));
-
-            const clonesAfter = originalItems.slice(0, itemsPerView).map(item => {
-                const clone = item.cloneNode(true);
-                clone.dataset.clone = 'true';
-                return clone;
-            });
-
-            clonesAfter.forEach(clone => carousel.appendChild(clone));
-
-            currentIndex = itemsPerView;
-            setCarouselTransform(carousel, -(currentIndex * itemWidth), false);
-            syncSlideState(totalSlides, itemsPerView, totalItems);
-
-            if (carousel.dataset.bound !== 'true') {
-                carousel.addEventListener('transitionend', () => {
-                    const metricsNow = getItemMetrics(carousel, viewport);
-                    if (!metricsNow) return;
-                    const { itemWidth: widthNow, itemsPerView: perViewNow } = metricsNow;
-                    const totalItemsNow = Array.from(carousel.children).filter(item => item.dataset.clone !== 'true').length;
-                    const totalSlidesNow = Math.max(1, Math.ceil(totalItemsNow / perViewNow));
-
-                    if (currentIndex >= totalItemsNow + perViewNow) {
-                        currentIndex = perViewNow;
-                        setCarouselTransform(carousel, -(currentIndex * widthNow), false);
-                    } else if (currentIndex < perViewNow) {
-                        currentIndex = totalItemsNow + perViewNow - 1;
-                        setCarouselTransform(carousel, -(currentIndex * widthNow), false);
-                    }
-
-                    syncSlideState(totalSlidesNow, perViewNow, totalItemsNow);
-                });
-                carousel.dataset.bound = 'true';
-            }
-
-            carousel.dataset.infiniteReady = 'true';
-        }
-
-        function updateBrandsCarousel() {
-            const elements = getBrandsElements();
-            if (!elements) return;
-
-            const { carousel, viewport } = elements;
-            const metrics = getItemMetrics(carousel, viewport);
-            if (!metrics) return;
-
-            const { itemWidth, itemsPerView } = metrics;
-            const totalItems = Array.from(carousel.children).filter(item => item.dataset.clone !== 'true').length;
-            const totalSlides = Math.max(1, Math.ceil(totalItems / itemsPerView));
-
-            if (totalItems <= itemsPerView) {
-                currentIndex = 0;
-                currentSlide = 0;
-                renderDots(1);
-                updateDots(1);
-                setCarouselTransform(carousel, 0, false);
-                return;
-            }
-
-            setCarouselTransform(carousel, -(currentIndex * itemWidth), false);
-            syncSlideState(totalSlides, itemsPerView, totalItems);
-        }
-
-        function moveCarousel(direction) {
-            const elements = getBrandsElements();
-            if (!elements) return;
-            const metrics = getItemMetrics(elements.carousel, elements.viewport);
-            if (!metrics) return;
-            const totalItems = Array.from(elements.carousel.children).filter(item => item.dataset.clone !== 'true').length;
-            if (totalItems <= metrics.itemsPerView) return;
-
-            currentIndex += direction;
-            setCarouselTransform(elements.carousel, -(currentIndex * metrics.itemWidth), true);
-        }
-
-        function goToSlide(slideIndex) {
-            const elements = getBrandsElements();
-            if (!elements) return;
-            const metrics = getItemMetrics(elements.carousel, elements.viewport);
-            if (!metrics) return;
-
-            currentIndex = metrics.itemsPerView + slideIndex * metrics.itemsPerView;
-            setCarouselTransform(elements.carousel, -(currentIndex * metrics.itemWidth), true);
-        }
-
-        function restartAutoPlay() {
-            if (brandsAutoTimer) {
-                clearInterval(brandsAutoTimer);
-            }
-            brandsAutoTimer = setInterval(() => {
-                moveCarousel(1);
-            }, 3500);
-        }
-
-        window.addEventListener('resize', () => {
-            setupBrandsCarousel();
-        });
-
-        window.addEventListener('load', () => {
-            setupBrandsCarousel();
-            restartAutoPlay();
-        });
-
-        // Modal functionality
-        const modal = document.getElementById('quoteModal');
-        const quoteBtn = document.getElementById('quoteButton');
-        const closeBtn = document.querySelector('.close');
-        const quoteForm = document.getElementById('quoteForm');
-
-        // quoteBtn.addEventListener('click', () => { // Comentado para anular el botón
-        //     modal.style.display = "block";
-        // });
-
-        closeBtn.addEventListener('click', () => {
-            modal.style.display = "none";
-        });
-
-        window.addEventListener('click', (e) => {
-            if (e.target == modal) {
-                modal.style.display = "none";
-            }
-        });
-
-        quoteForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            // Get submit button and show loading state
-            const submitBtn = quoteForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Enviando...';
-            submitBtn.disabled = true;
-            
-            // Validate form
-            const name = document.getElementById('quoteName').value.trim();
-            const email = document.getElementById('quoteEmail').value.trim();
-            const company = document.getElementById('quoteCompany').value.trim();
-            const product = document.getElementById('quoteProduct').value.trim();
-            const message = document.getElementById('quoteMessage').value.trim();
-            
-            if (!name || !email || !message) {
-                showMessage('Por favor complete todos los campos obligatorios', 'error');
-                resetButton();
-                return;
-            }
-            
-            if (!isValidEmail(email)) {
-                showMessage('Por favor ingrese un email válido', 'error');
-                resetButton();
-                return;
-            }
-            
-            const formData = {
-                name: name,
-                email: email,
-                company: company,
-                product: product,
-                message: message,
-                timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            };
-
-            try {
-                await db.collection('quotes').add(formData);
-                showMessage('Cotización enviada con éxito', 'success');
-                quoteForm.reset();
-                modal.style.display = "none";
-            } catch (error) {
-                console.error("Error sending quote: ", error);
-                showMessage('Error al enviar la cotización. Por favor intente nuevamente.', 'error');
-            } finally {
-                resetButton();
-            }
-        });
-        
-        function resetButton() {
-            const submitBtn = quoteForm.querySelector('button[type="submit"]');
-            submitBtn.textContent = 'Enviar Solicitud';
-            submitBtn.disabled = false;
-        }
-        
-        function isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        }
-        
-        function showMessage(message, type) {
-            const flashMessages = document.getElementById('flash-messages');
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `flash-message ${type} mb-4 p-3 rounded-lg text-white text-center`;
-            messageDiv.textContent = message;
-            
-            if (type === 'success') {
-                messageDiv.classList.add('bg-green-500');
-            } else {
-                messageDiv.classList.add('bg-red-500');
-            }
-            
-            flashMessages.appendChild(messageDiv);
-            
-            // Remove message after 5 seconds
-            setTimeout(() => {
-                messageDiv.remove();
-            }, 5000);
-        }
-
-        //Firebase configuration and chat functionality continues below...
-        const firebaseConfig = {
-            apiKey: "tu-api-key",
-            authDomain: "tu-proyecto.firebaseapp.com",
-            projectId: "tu-proyecto",
-            storageBucket: "tu-proyecto.appspot.com",
-            messagingSenderId: "tu-id",
-            appId: "tu-app-id"
-        };
-
-        // Initialize Firebase
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-
-
-        
-        // Contact form validation
-        const contactForm = document.getElementById('contactForm');
-        const contactInputs = contactForm.querySelectorAll('input, textarea');
-        
-        contactInputs.forEach(input => {
-            input.addEventListener('blur', validateField);
-            input.addEventListener('input', clearError);
-        });
-        
-        contactForm.addEventListener('submit', handleContactSubmit);
-        
-        function validateField(e) {
-            const field = e.target;
-            const value = field.value.trim();
-            const errorSpan = field.parentNode.querySelector('.error-message');
-            
-            // Remove previous error styling
-            field.classList.remove('form-error', 'form-success');
-            
-            if (field.hasAttribute('required') && !value) {
-                showFieldError(field, 'Este campo es obligatorio');
-                return false;
-            }
-            
-            if (field.type === 'email' && value && !isValidEmail(value)) {
-                showFieldError(field, 'Por favor ingrese un email válido');
-                return false;
-            }
-            
-            if (value) {
-                field.classList.add('form-success');
-                hideFieldError(field);
-            }
-            
-            return true;
-        }
-        
-        function showFieldError(field, message) {
-            const errorSpan = field.parentNode.querySelector('.error-message');
-            errorSpan.textContent = message;
-            errorSpan.classList.remove('hidden');
-            field.classList.add('form-error');
-        }
-        
-        function hideFieldError(field) {
-            const errorSpan = field.parentNode.querySelector('.error-message');
-            errorSpan.classList.add('hidden');
-        }
-        
-        function clearError(e) {
-            const field = e.target;
-            field.classList.remove('form-error');
-            hideFieldError(field);
-        }
-        
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            
-            let isValid = true;
-            contactInputs.forEach(input => {
-                if (!validateField({ target: input })) {
-                    isValid = false;
-                }
-            });
-            
-            if (isValid) {
-                // Show success message
-                showMessage('Mensaje enviado con éxito. Nos pondremos en contacto pronto.', 'success');
-                contactForm.reset();
-                contactInputs.forEach(input => {
-                    input.classList.remove('form-success');
-                });
-            }
-        }
-    </script>
-<script>
-    // Carousel functionality
-    document.addEventListener('DOMContentLoaded', function() {
-        const carousel = document.querySelector('.carousel-inner');
-        const items = document.querySelectorAll('.carousel-item');
-        const prevBtn = document.querySelector('.carousel-control-prev');
-        const nextBtn = document.querySelector('.carousel-control-next');
-
-        if (!carousel || !items.length || !prevBtn || !nextBtn) {
-            return;
-        }
-        
-        let currentPosition = 0;
-        const totalItems = items.length;
-        const itemsToShow = 4;
-        
-        function moveCarousel(direction) {
-            if (direction === 'next' && currentPosition > -(totalItems - itemsToShow)) {
-                currentPosition--;
-            } else if (direction === 'prev' && currentPosition < 0) {
-                currentPosition++;
-            }
-            
-            carousel.style.transform = `translateX(${currentPosition * 25}%)`;
-        }
-        
-        prevBtn.addEventListener('click', () => moveCarousel('prev'));
-        nextBtn.addEventListener('click', () => moveCarousel('next'));
-        
-        // Optional: Auto-scroll
-        setInterval(() => {
-            if (currentPosition > -(totalItems - itemsToShow)) {
-                moveCarousel('next');
-            } else {
-                currentPosition = 1;
-                carousel.style.transform = `translateX(0)`;
-            }
-        }, 5000);
-        
-        // Add loading indicator
-        function showCarouselLoading() {
-            const loadingDiv = document.createElement('div');
-            loadingDiv.className = 'carousel-loading absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-20';
-            loadingDiv.innerHTML = `
-                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-black"></div>
-            `;
-            carousel.appendChild(loadingDiv);
-        }
-        
-        function hideCarouselLoading() {
-            const loadingDiv = carousel.querySelector('.carousel-loading');
-            if (loadingDiv) {
-                loadingDiv.remove();
-            }
-        }
-        
-        // Show loading initially
-        showCarouselLoading();
-        
-        // Hide loading after images are loaded
-        window.addEventListener('load', () => {
-            setTimeout(hideCarouselLoading, 1000);
-        });
-        
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-        
-        // Observe all animated elements
-        document.querySelectorAll('.animate-fade-in-up').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.8s ease-out';
-            observer.observe(el);
-        });
-        
-        // Scroll animations for "Quiénes Somos" section
-        const aboutSection = document.getElementById('about');
-        const scrollAnimates = document.querySelectorAll('.scroll-animate');
-        
-        // Set initial state for scroll animations
-        scrollAnimates.forEach(el => {
-            const animation = el.dataset.animation;
-            if (animation === 'slide-in-left') {
-                el.style.transform = 'translateX(-50px)';
-            } else if (animation === 'slide-in-right') {
-                el.style.transform = 'translateX(50px)';
-            }
-            el.style.opacity = '0';
-            el.style.transition = 'all 0.8s ease-out';
-        });
-        
-        // Create observer for about section
-        const aboutObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Trigger animations with delays
-                    scrollAnimates.forEach((el) => {
-                        const delay = parseInt(el.dataset.delay) || 0;
-                        
-                        setTimeout(() => {
-                            el.style.opacity = '1';
-                            el.style.transform = 'translateX(0)';
-                        }, delay);
-                    });
-                    
-                    // Only trigger once
-                    aboutObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-        
-        // Observe the about section
-        if (aboutSection) {
-            aboutObserver.observe(aboutSection);
-        }
-    });
-
-    // Ajustar hero al viewport en todas las resoluciones: solo header + hero en la primera pantalla
-    function setHeroViewportHeight() {
-        var header = document.getElementById('mainHeader');
-        if (header) {
-            var h = header.offsetHeight;
-            document.documentElement.style.setProperty('--header-height', h + 'px');
-        }
-    }
-    setHeroViewportHeight();
-    window.addEventListener('resize', setHeroViewportHeight);
-    window.addEventListener('load', setHeroViewportHeight);
-</script>
+  <script src="catalog-data.js" defer></script>
+  <script src="assets/js/mana.js" defer></script>
 </body>
 </html>

@@ -6,9 +6,9 @@
 window.CATALOG_META = {
   whatsappPhone: "5492975815516",
   pageTitle: "Catálogo de productos",
-  heading: "Nuestro catálogo completo",
+  heading: "Catálogo de productos",
   subheading:
-    "Todo lo que ves en nuestro folleto, ordenado por rubro. Elegí lo que necesitás y escribinos por WhatsApp para cotización al instante.",
+    "Elegí los productos que necesitás, armá tu lista y pedí la cotización por WhatsApp.",
 };
 
 window.CATALOG_CATEGORIES = [
